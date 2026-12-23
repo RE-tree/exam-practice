@@ -116,6 +116,9 @@ body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradi
     <div class="course-tab" onclick="switchCourse('net')">
       <span class="icon">&#127760;</span>计算机网络
     </div>
+    <div class="course-tab" onclick="switchCourse('db')">
+      <span class="icon">&#128190;</span>数据库应用技术
+    </div>
   </div>
 
   <!-- GitHub Repo 云同步 -->
@@ -4449,6 +4452,242 @@ const NET_CALC = [
 ];
 </script>
 
+
+<!-- ========== 数据库应用技术数据 ========== -->
+<script>
+// ========== 数据库应用技术数据 ==========
+const DB_SC = [
+  {"id": 1, "q": "下列功能中，不属于数据库管理系统功能的是", "o": ["A. 数据库对象定义", "B. 数据库文件读写", "C. 数据查询", "D. 数据更新"], "a": "B"},
+  {"id": 2, "q": "设有学生表（学号，姓名，所在系，专业，身份证号），其中能够作为候选键的是", "o": ["A. 仅学号", "B. 学号、身份证号", "C. 仅身份证号", "D. 学号、姓名"], "a": "B"},
+  {"id": 3, "q": "下列运算中，属于专门的关系运算的是", "o": ["A. 集合的并运算", "B. 集合的差运算", "C. 集合的连接运算", "D. 集合的笛卡尔乘积"], "a": "C"},
+  {"id": 4, "q": "下列扩展名中，属于 SQL Server 推荐的日志文件扩展名的是", "o": ["A. .data", "B. .mdf", "C. .ndf", "D. .ldf"], "a": "D"},
+  {"id": 5, "q": "下列关于 SQL Server 数据库组成的说法，正确的是", "o": ["A. 一个数据库可由多个数据文件和多个日志文件组成", "B. 一个数据库可由多个数据文件和仅一个日志文件组成", "C. 一个数据库可由仅一个数据文件和多个日志文件组成", "D. 一个数据库可由仅一个数据文件和仅一个日志文件组成"], "a": "A"},
+  {"id": 6, "q": "下列", "o": ["A. DROP", "B. UPDATE", "C. CREATE", "D. DENY"], "a": "B"},
+  {"id": 7, "q": "下列类型中，属于普通编码可变长字符串类型的是", "o": ["A. real", "B. nvarchar", "C. numeric", "D. varchar"], "a": "D"},
+  {"id": 8, "q": "下列语句运行的结果是", "o": ["A. NULL", "B. 30", "C. 30ABC", "D. ABC"], "a": "C"},
+  {"id": 9, "q": "下列", "o": ["A. UNIQUE", "B. DEFAULT", "C. PRIMARY KEY", "D. FOREIGN KEY"], "a": "D"},
+  {"id": 10, "q": "下列表达式中，与“所在部门 NOT IN ('财务', '后勤') ”等价的是", "o": ["A. 所在部门 != '财务' AND 所在部门 != '后勤'", "B. 所在部门 != '财务' OR 所在部门 != '后勤'", "C. 所在部门 = '财务' AND 所在部门 = '后勤'", "D. 所在部门 = '财务' OR 所在部门 = '后勤'"], "a": "A"},
+  {"id": 11, "q": "对 char(10)类型的列，若存储“中国”，其占用的字节数是", "o": ["A. 2", "B. 4", "C. 10", "D. 20"], "a": "C"},
+  {"id": 12, "q": "现要统计选课表中 C01 课程的总成绩，下列语句中正确的是", "o": ["A. SELECT COUNT(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "B. SELECT COUNT(\\*) FROM 选课表 WHERE 课程号 = 'C01'", "C. SELECT SUM(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "D. SELECT SUM(\\*) FROM 选课表 WHERE 课程号 = 'C01'"], "a": "C"},
+  {"id": 13, "q": "设有销售表（经销商号，汽车型号，销售时间，销售价格），现要删除销售价格为空的所 有记录，下列语句中正确的是", "o": ["A. DELETE 销售表 WHERE 销售价格 = 'NULL'", "B. DELETE 销售表 WHERE 销售价格 = NULL", "C. DELETE 销售表 WHERE 销售价格 IS NULL", "D. DELETE 销售表 WHERE 销售价格 IS 'NULL'"], "a": "C"},
+  {"id": 14, "q": "设有商品表（商品号，商品名，类别，单价），现要将 S011 和 S012 商品的单价加 10 元， 下列语句中正确的是", "o": ["A. UPDATE 商品表 SET 单价 = 单价+10 WHERE 商品号 = 'S011' OR 商品号 = 'S012'", "B. UPDATE 商品表 SET 单价= 单价+10 WHERE 商品号 = 'S011' AND 商品号 = 'S012'", "C. UPDATE 商品表 SET 单价= 单价+10 WHERE 商品号 = 'S011' OR 'S012'", "D. UPDATE 商品表 SET 单价= 单价+10 WHERE 商品号 = 'S011' AND 'S012"], "a": "A"},
+  {"id": 15, "q": "下列关于索引的说法，错误的是", "o": ["A. 索引由索引项组成，索引项只能由表中的一个列组成", "B. 聚集索引对数据进行物理排序", "C. 非聚集索引不对数据进行物理排序", "D. 唯一索引可以确保索引列不包含重复的值"], "a": "A"},
+  {"id": 16, "q": "下列关于触发器的说法，正确的是", "o": ["A. 后触发型触发器是在触发器执行完成后再执行引发触发器执行的语句", "B. 引发触发器执行的操作可以是 SELECT", "C. 触发器是由数据更改操作引发的自动执行的代码", "D. CREATE TRIGGER tri ON table1 FOR INSERT 定义的是前触发型触发器"], "a": "C"},
+  {"id": 17, "q": "下列关于数据库中事务的说法，正确的是", "o": ["A. 一个事务应该包含的操作是由数据库管理系统决定的", "B. 一个事务应该包含的操作是由用户的业务决定的", "C. 为了提高数据库的并发性，事务所包含的操作应该尽可能的多", "D. 事务的开始标记是 COMMIT"], "a": "B"},
+  {"id": 18, "q": "下列关于 SQL Server 完整备份的说法，错误的是", "o": ["A. 对数据库进行的第一个备份必须是完整备份", "B. 通常情况下完整备份比差异备份耗费更多的时间", "C. 在进行数据库恢复时，第一个恢复的必须是完整备份", "D. 完整备份之后必须进行一次差异备份"], "a": "D"},
+  {"id": 19, "q": "下列不属于 ADO 对象的是", "o": ["A. OLE DB", "B. Recordset", "C. Command", "D. Connection"], "a": "A"},
+  {"id": 20, "q": "在 VB 中，可以利用 Connection 对象的 Execute 方法实现对数据库的更改操作。下列删 除 SC 表中学号为 S01 的选课记录的语句，正确的是", "o": ["A. ADOcn.Execute “UPATE FROM SC WHERE 学号 = 'S01'”", "B. ADOcn.Execute “DELETE FROM SC WHERE 学号 = 'S01'”", "C. ADOcn.Execute “SELECT FROM SC WHERE 学号 = 'S01'”", "D. ADOcn.Execute “DROP FROM SC WHERE 学号 = 'S01'”"], "a": "B"},
+  {"id": 21, "q": "下列关于数据库管理系统的说法，错误的是", "o": ["A. 数据库管理系统提供了数据共享的功能", "B. 数据库管理系统是一个系统软件", "C. 数据库管理系统不支持多用户同时访问相同数据库", "D. 安装数据库管理系统后能够进行数据查询"], "a": "C"},
+  {"id": 22, "q": "设有图书销售表（书号，销售时间，销售数量，销售总价），设同一时间可销售多种图书， 但同一图书同一时间只能销售一次。其中适合作为主键的是", "o": ["A. 仅书号", "B. 仅销售时间", "C. 书号或者是销售时间", "D. （书号，销售时间）"], "a": "D"},
+  {"id": 23, "q": "下列关于投影运算的说法，正确的是", "o": ["A. 投影运算是从水平方向选取数据，所选取的数据有可能有重复的行", "B. 投影运算是从垂直方向选取数据，所选取的数据有可能有重复的行", "C. 投影运算是从水平方向选取数据，所选取的数据没有重复的行", "D. 投影运算是从垂直方向选取数据，所选取的数据没有重复的行"], "a": "D"},
+  {"id": 24, "q": "下列关于实体完整性的说法，错误的是", "o": ["A. 实体完整性保证关系中的每个元祖都是可以识别的。", "B. 实体完整性保证关系中的每个元祖都是唯一的。", "C. 实体完整性要求关系表中必须有主键", "D. 实体完整性属于应用级的约束"], "a": "D"},
+  {"id": 25, "q": "下列", "o": ["A. SELECT", "B. INSERT", "C. CREATE", "D. DENY"], "a": "C"},
+  {"id": 26, "q": "下列类型中，属于统一编码可变长字符串的是", "o": ["A. numeric", "B. nvarchar", "C. datetime", "D. real"], "a": "B"},
+  {"id": 27, "q": "下列属于数值类型的是", "o": ["A. int", "B. char", "C. text", "D. date"], "a": "A"},
+  {"id": 28, "q": "“NULL + 100”的执行结果是", "o": ["A. NULL", "B. 100", "C. 0", "D. 一个空格"], "a": "A"},
+  {"id": 29, "q": "下列表达式中，与“年龄 BETWEEN 20 AND 30”等价的是", "o": ["A. 年龄 > 20 AND 年龄 < 30", "B. 年龄 >= 20 AND 年龄 <= 30", "C. 年龄 > 20 OR 年龄 < 30", "D. 年龄 >= 20 OR 年龄 <= 30"], "a": "B"},
+  {"id": 30, "q": "现要统计选课表中 C01 课程的最高成绩，下列语句中正确的是", "o": ["A. SELECT MAX(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "B. SELECT MAX(\\*) FROM 选课表 WHERE 课程号 = 'C01'", "C. SELECT MIN(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "D. SELECT MIN(\\*) FROM 选课表 WHERE 课程号 = 'C01'"], "a": "A"},
+  {"id": 31, "q": "下列关于聚集索引与非聚集索引的说法，正确的是", "o": ["A. 在一个表上可以建立多个聚集索引和多个非聚集索引", "B. 在一个表上可以建立多个聚集索引和最多一个非聚集索引", "C. 在一个表上可以同时存在聚集索引和非聚集索引", "D. 必须先建立聚集索引，然后再建立非聚集索引"], "a": "C"},
+  {"id": 32, "q": "设有选课表（学号，课程号，成绩），现要统计选了课程的学生人数，下列语句中正确的 是", "o": ["A. SELECT COUNT(\\*) FROM 选课表", "B. SELECT SUM(\\*) FROM 选课表", "C. SELECT COUNT(学号) FROM 选课表", "D. SELECT COUNT(DISTINCT 学号) FROM 选课表"], "a": "D"},
+  {"id": 33, "q": "设有选课表（学号，课程号，成绩），现要删除成绩为空的所有记录，下列语句中正确的 是", "o": ["A. DELETE 选课表 WHERE 成绩 = 'NULL'", "B. DELETE 选课表 WHERE 成绩 = NULL", "C. DELETE 选课表 WHERE 成绩 IS NULL", "D. DELETE 选课表 WHERE 成绩 IS 'NULL'"], "a": "C"},
+  {"id": 34, "q": "仅允许 Windows 操作系统用户连接到 SQL Server 数据库服务器的验证模式是", "o": ["A. 数据库验证模式", "B. Windows 身份验证模式", "C. 混合身份验证模式", "D. 没有这种模式"], "a": "B"},
+  {"id": 35, "q": "下列关于视图的说法，错误的是", "o": ["A. 只能在基本表上建立视图，不能在视图上再建立视图", "B. 通过视图查询数据时最终都落实到对基本表的查询", "C. 视图在一定程度上提供了数据的逻辑独立性", "D. 视图提供了一定的安全控制机制"], "a": "A"},
+  {"id": 36, "q": "下列关于数据库设计中新奥尔良方法的说法，错误的是", "o": ["A. 数据库设计包含需求分析、概念结构设计、逻辑结构设计和物理结构设计", "B. E-R 图是数据库概念结构设计产生的结果", "C. 概念结构设计是在需求分析之后、逻辑结构设计之前进行的", "D. 逻辑结构设计是在需求分析之后、概念结构设计之前进行的"], "a": "D"},
+  {"id": 37, "q": "下列 SQL Server 2008 中数据库备份的说法，错误的是", "o": ["A. 第一次进行的备份必须完整数据库备份", "B. 在对数据库进行恢复时，必须首先恢复完整数据库备份", "C. 事务日志备份之前必须进行一次差异数据库备份", "D. 通常情况下，差异数据库备份比完整数据库备份速度要快"], "a": "C"},
+  {"id": 38, "q": "事务所包含的操作作为一个整体，要么都做，要么都不做，这个特性称为事务的", "o": ["A. 一致性", "B. 持久性", "C. 隔离性", "D. 原子性"], "a": "D"},
+  {"id": 39, "q": "下列关于触发器的说法，正确的是", "o": ["A. 触发器通常用于实现复杂的数据约束", "B. 可以为查询操作定义触发器", "C. 前触发型触发器是在触发器执行前先执行引发触发器操作的语句", "D. 在一个表的一个操作上可以定义多个前触发型触发器"], "a": "A"},
+  {"id": 40, "q": "下列关于 SQL Server 中扩大数据库空间的说法，正确的是", "o": ["A. 只能扩大日志文件的空间，不能扩大数据文件的空间", "B. 只能扩大数据文件的空间，不能扩大日志文件的空间", "C. 日志文件和数据文件的空间都可以扩大", "D. 在数据库空间未用满时不能进行扩大数据库空间的操作"], "a": "C"},
+  {"id": 41, "q": "下列属于数据库系统组成部分的是。", "o": ["A. 数据库、数据库管理系统、操作系统和数据库文件", "B. 数据库、数据库管理系统、用户和应用程序", "C. 数据库、数据库管理系统和数据库文件", "D. 数据库、数据库管理系统和操作系统"], "a": "B"},
+  {"id": 42, "q": "下列运算中，属于传统的集合运算的是。", "o": ["A. 选择运算", "B. 投影运算", "C. 连接运算", "D. 并运算"], "a": "D"},
+  {"id": 43, "q": "下列属于整型类型的是。", "o": ["A. numeric", "B. int", "C. datetime", "D. real"], "a": "B"},
+  {"id": 44, "q": "对 nchar(10)类型的列，若存储“数据库”，其占用的字节数是。", "o": ["A. 3", "B. 6", "C. 10", "D. 20"], "a": "D"},
+  {"id": 45, "q": "下列条件子句中，能够筛选出价格在 100~200（包括边界值）的是。", "o": ["A. Where 价格 >= 100 OR 价格 <= 200", "B. Where 价格 IN(100..200)", "C. Where 价格 BETWEEN 200 AND 100", "D. Where 价格 >= 100 AND 价格 <= 200"], "a": "D"},
+  {"id": 46, "q": "现要统计选课表中 C01 课程的最低成绩，下列语句中正确的是。", "o": ["A. SELECT MAX(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "B. SELECT MAX(\\*) FROM 选课表 WHERE 课程号 = 'C01'", "C. SELECT MIN(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "D. SELECT MIN(\\*) FROM 选课表 WHERE 课程号 = 'C01'"], "a": "C"},
+  {"id": 47, "q": "下列关于聚集索引的说法，正确的是。", "o": ["A. 在一个表上可以建立多个聚集索引", "B. 在一个表上最多只能建立一个聚集索引", "C. 聚集索引适合建立在重复值多的列上", "D. 必须先建立聚集索引，然后再建立非聚集索引"], "a": "B"},
+  {"id": 48, "q": "设有学生表（学号，姓名，所在系，身份证号）和系表（系名，系办公地点）。下列关于两 个表的引用关系的描述，正确的是。", "o": ["A. 设置学生表中的“所在系”为外键", "B. 设置系表中的“系名”为外键", "C. 设置学生表的学号为主键", "D. 无法表达这两个表的引用关系"], "a": "A"},
+  {"id": 49, "q": "设要查询所有姓“张”的学生，下列条件子句中正确的是。", "o": ["A. Where 姓名 LIKE '张\\_'", "B. Where 姓名 LIKE '张%'", "C. Where 姓名 LIKE '%张'", "D. Where 姓名 LIKE '%张\\_'"], "a": "B"},
+  {"id": 50, "q": "在 VB 中，可以利用 Connection 对象的 Execute 方法实现对数据库的更改操作。下列将 SC 表中学号为 S01 学生的成绩增加 10 分的语句，正确的是。", "o": ["A. ADOcn.Execute “ALTER SC SET Grade = Grade + 10 WHERE 学号 = 'S01' ”", "B. ADOcn.Execute “ALTER FROM SC SET Grade = Grade + 10 WHERE 学号 = 'S01' ”", "C. ADOcn.Execute “UPDATE SC SET Grade = Grade + 10 WHERE 学号 ='S01' ”", "D. ADOcn.Execute “UPDATE FROM SC SET Grade = Grade + 10 WHERE 学号 = 'S01' ”"], "a": "C"},
+  {"id": 51, "q": "下列关于 SQL Server 数据库组成的说法，正确的是。", "o": ["A. 一个数据库可由多个数据文件和多个日志文件组成", "B. 一个数据库可由多个数据文件和仅一个日志文件组成", "C. 一个数据库可由仅一个数据文件和多个日志文件组成", "D. 一个数据库可由仅一个数据文件和仅一个日志文件组成"], "a": "A"},
+  {"id": 52, "q": "事务一旦提交，其对数据的更改就是永久的，这个特性称为事务的。", "o": ["A. 一致性", "B. 持久性", "C. 隔离性", "D. 原子性"], "a": "B"},
+  {"id": 53, "q": "下列声明并创建 Connection 对象的语句，正确的是。", "o": ["A. Dim ADOcn As New Connection", "B. Dim ADOcn As Connection", "C. Declare ADOcn As New Connection", "D. Declare ADOcn As Connection"], "a": "A"},
+  {"id": 54, "q": "下列关于触发器的说法，正确的是。", "o": ["A. 后触发型触发器是在触发器执行完成后再执行引发触发器执行的语句", "B. 引发触发器执行的操作可以是 SELECT", "C. 触发器是由数据更改操作引发的自动执行的代码", "D. CREATE TRIGGER tri ON table1 FOR INSERT 定义的是前触发型触发器"], "a": "C"},
+  {"id": 55, "q": "下列属于数据库逻辑设计内容的是。", "o": ["A. 存储记录的格式设计", "B. 将概念设计的结果转换为特定 DBMS 所支持的数据模型", "C. 设计局部的 E-R 图", "D. 将各局部 E-R 图合并为全局 E-R 图"], "a": "B"},
+  {"id": 56, "q": "下列功能中，不属于数据库管理系统功能的是。", "o": ["A. 数据库对象定义", "B. 数据库文件读写", "C. 数据查询", "D. 数据更新"], "a": "B"},
+  {"id": 57, "q": "下列运算中，属于专门的关系运算的是。", "o": ["A. 集合的并运算", "B. 集合的差运算", "C. 集合的连接运算", "D. 集合的笛卡尔乘积"], "a": "C"},
+  {"id": 58, "q": "下列类型中，属于定点小数类型的是。", "o": ["A. numeric", "B. int", "C. datetime", "D. real"], "a": "A"},
+  {"id": 59, "q": "对 nchar(10)类型的列，若存储“中国”，其占用的字节数是。", "o": ["A. 4", "B. 5", "C. 10", "D. 20"], "a": "D"},
+  {"id": 60, "q": "下列条件子句中，能够筛选出成绩在 60~80（包括边界值）的是。", "o": ["A. Where 成绩 >= 60 OR 成绩 <= 80", "B. Where 60 <= 成绩 <= 80", "C. Where 成绩 >= 60 AND 成绩 <= 80", "D. Where 成绩 IN("], "a": "C"},
+  {"id": 61, "q": "现要统计选课表中 C01 课程的最高成绩，下列语句中正确的是。", "o": ["A. SELECT MAX(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "B. SELECT MAX(\\*) FROM 选课表 WHERE 课程号 = 'C01'", "C. SELECT MIN(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "D. SELECT MIN(\\*) FROM 选课表 WHERE 课程号 = 'C01'"], "a": "A"},
+  {"id": 62, "q": "下列关于聚集索引与非聚集索引的说法，正确的是。", "o": ["A. 在一个表上可以建立多个聚集索引和多个非聚集索引", "B. 在一个表上可以建立多个聚集索引和最多一个非聚集索引", "C. 在一个表上可以同时存在聚集索引和非聚集索引", "D. 必须先建立聚集索引，然后再建立非聚集索引"], "a": "C"},
+  {"id": 63, "q": "设有学生表（学号，姓名，所在系，专业，身份证号），其中能够作为候选键的是。", "o": ["A. 仅学号", "B. 学号、身份证号", "C. 仅身份证号", "D. 学号、姓名"], "a": "B"},
+  {"id": 64, "q": "设要查询姓名中第二个字是“玲”的学生，下列条件子句中正确的是。", "o": ["A. Where 姓名 LIKE '\\_玲'", "B. Where 姓名 LIKE '\\_玲%'", "C. Where 姓名 LIKE '%玲'", "D. Where 姓名 LIKE '%玲%'"], "a": "B"},
+  {"id": 65, "q": "下列表达式中，与“所在部门 NOT IN ('财务', '后勤') ”等价的是。", "o": ["A. 所在部门 != '财务' AND 所在部门 != '后勤'", "B. 所在部门 != '财务' OR 所在部门 != '后勤'", "C. 所在部门 = '财务' AND 所在部门 = '后勤'", "D. 所在部门 = '财务' OR 所在部门 = '后勤'"], "a": "A"},
+  {"id": 66, "q": "下列关于 SQL Server 安全认证的说法，正确的是。", "o": ["A. 仅具有连接权的用户在登录到数据库服务器后，可以访问用户数据库", "B. 仅具有连接权的用户只能够登录到数据库服务器，不能访问用户数据库", "C. 若某用户只进行查询数据的操作，则无需对其进行任何授权", "D. 只有对数据进行增、删、改操作时，才需对用户进行授权"], "a": "B"},
+  {"id": 67, "q": "事务所包含的操作作为一个整体，要么都做，要么都不做，这个特性称为事务的。", "o": ["A. 一致性", "B. 持久性", "C. 隔离性", "D. 原子性"], "a": "D"},
+  {"id": 68, "q": "在 VB 中，可以利用 Connection 对象的 Execute 方法实现对数据库的更改操作。下列删 除 SC 表中学号为 S01 的选课记录的语句，正确的是。", "o": ["A. ADOcn.Execute “UPATE FROM SC WHERE 学号 = 'S01'”", "B. ADOcn.Execute “DELETE FROM SC WHERE 学号 = 'S01'”", "C. ADOcn.Execute “SELECT FROM SC WHERE 学号 = 'S01'”", "D. ADOcn.Execute “DROP FROM SC WHERE 学号 = 'S01'”"], "a": "B"},
+  {"id": 69, "q": "下列关于 SQL Server 中扩大数据库空间的说法，正确的是。", "o": ["A. 只能扩大日志文件的空间，不能扩大数据文件的空间", "B. 只能扩大数据文件的空间，不能扩大日志文件的空间", "C. 日志文件和数据文件的空间都可以扩大", "D. 在数据库空间未用满时不能进行扩大数据库空间的操作"], "a": "C"},
+  {"id": 70, "q": "下列不属于 VB 中 ADO 对象模型中的对象的是。", "o": ["A. Connection", "B. Command", "C. Recordset", "D. Update"], "a": "D"},
+  {"id": 71, "q": "下列属于数据模型三要素的是", "o": ["A. 数据库、数据库管理系统和操作系统", "B. 数据库、数据库管理系统和应用程序", "C. 数据结构、数据操作和数据完整性约束", "D. 数据库、数据库管理系统和数据库文件"], "a": "C"},
+  {"id": 72, "q": "下列关于数据库三级模式中“模式”的说法，错误的是", "o": ["A. 关系数据库中的表对应三级模式中的模式", "B. 模式应该包含全体用户的数据需求", "C. 外模式的信息全部来自于模式", "D. 模式是对整个数据库的底层表示"], "a": "D"},
+  {"id": 73, "q": "下列属于数据库系统组成部分的是", "o": ["A. 数据库、数据库管理系统、操作系统和数据库文件", "B. 数据库、数据库管理系统、用户和应用程序", "C. 数据库、数据库管理系统和数据库文件", "D. 数据库、数据库管理系统和操作系统"], "a": "B"},
+  {"id": 74, "q": "设有学生表（学号，姓名，所在系，身份证号）和系表（系名，系办公地点）。下列关于两 个表的引用关系的描述，正确的是", "o": ["A. 设置学生表中的“所在系”为外键", "B. 设置系表中的“系名”为外键", "C. 设置学生表的学号为主键", "D. 无法表达这两个表的引用关系"], "a": "A"},
+  {"id": 75, "q": "下列用于定义列的取值范围的约束是", "o": ["A. NOT NULL", "B. DEFAULT", "C. CHECK", "D. FOREIGN KEY"], "a": "C"},
+  {"id": 76, "q": "下列运算中，属于传统的集合运算的是", "o": ["A. 选择运算", "B. 投影运算", "C. 连接运算", "D. 并运算"], "a": "D"},
+  {"id": 77, "q": "下列用于表达关系代数中投影运算的运算符是", "o": ["A. σ", "B. ∏", "C. ", "D. +"], "a": "B"},
+  {"id": 78, "q": "下列关于 SQL Server 中扩大数据库空间的说法，正确的是", "o": ["A. 只能扩大日志文件的空间，不能扩大数据文件的空间", "B. 只能扩大数据文件的空间，不能扩大日志文件的空间", "C. 日志文件和数据文件的空间都可以扩大", "D. 在数据库空间未用满时不能进行扩大数据库空间的操作"], "a": "C"},
+  {"id": 79, "q": "下列", "o": ["A. REVOKE", "B. INSERT", "C. DROP", "D. SELECT"], "a": "A"},
+  {"id": 80, "q": "下列类型中，属于定点小数类型的是", "o": ["A. numeric", "B. int", "C. datetime", "D. real"], "a": "A"},
+  {"id": 81, "q": "下列语句运行的结果是", "o": ["A. NULL", "B. 50", "C. 30", "D. 20"], "a": "B"},
+  {"id": 82, "q": "下列", "o": ["A. NOT NULL", "B. DEFAULT", "C. UNIQUE", "D. FOREIGN KEY"], "a": "C"},
+  {"id": 83, "q": "下列条件子句中，能够筛选出成绩在 60~80（包括边界值）的是", "o": ["A. Where 成绩 >= 60 OR 成绩 <= 80", "B. Where 60 <= 成绩 <= 80", "C. Where 成绩 >= 60 AND 成绩 <= 80", "D. Where 成绩 IN("], "a": "C"},
+  {"id": 84, "q": "现要统计选课表中 C01 课程的最低成绩，下列语句中正确的是", "o": ["A. SELECT MAX(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "B. SELECT MAX(\\*) FROM 选课表 WHERE 课程号 = 'C01'", "C. SELECT MIN(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "D. SELECT MIN(\\*) FROM 选课表 WHERE 课程号 = 'C01'"], "a": "C"},
+  {"id": 85, "q": "下列表达式中，与“所在部门 NOT IN ('教务', '房管') ”等价的是", "o": ["A. 所在部门 != '教务' AND 所在部门 != '房管'", "B. 所在部门 != '教务' OR 所在部门 != '房管'", "C. 所在部门 = '教务' AND 所在部门 = '房管'", "D. 所在部门 = '教务' OR 所在部门 = '房管'"], "a": "A"},
+  {"id": 86, "q": "设有销售表（经销商号，汽车型号，销售时间，销售价格），现要将 S011 和 S012 汽车的 单价减 1000 元，下列语句中正确的是", "o": ["A. UPDATE 销售表 SET 销售价格 = 销售价格 - 1000 WHERE 汽车型号= 'S011' OR 汽车型号= 'S012'", "B. UPDATE 销售表 SET 销售价格 = 销售价格 - 1000 WHERE 汽车型号= 'S011' AND 汽车型号= 'S012'", "C. UPDATE 销售表 SET 销售价格 = 销售价格 - 1000 WHERE 汽车型号= 'S011' OR 'S012'", "D. UPDATE 销售表 SET 销售价格 = 销售价格 - 1000 WHERE 汽车型号= 'S011' AND 'S012'"], "a": "A"},
+  {"id": 87, "q": "下列关于非聚集索引的说法，正确的是", "o": ["A. 在一个表上可以建立多个非聚集索引", "B. 在一个表上最多只能建立一个非聚集索引", "C. 非聚集索引必须在聚集索引之后建立", "D. 建立非聚集索引后，数据会按非聚集索引键值排序"], "a": "A"},
+  {"id": 88, "q": "下列关于触发器的说法，正确的是", "o": ["A. 触发器是由用户调用执行的一段代码", "B. 触发器主要用于实现复杂的数据约束", "C. 在定义触发器的代码中不能包含 INSERT 语句", "D. 引发触发器执行的操作可以是 INSERT、DELETE、UPDATE 和 SELECT"], "a": "B"},
+  {"id": 89, "q": "事务一旦提交，其对数据的更改就是永久的，这个特性称为事务的", "o": ["A. 一致性", "B. 原子性", "C. 隔离性", "D. 持久性"], "a": "D"},
+  {"id": 90, "q": "下列关于 SQL Server 日志备份的说法，正确的是", "o": ["A. 对数据库进行的第一次备份可以是日志备份", "B. 日志备份仅备份数据库的日志内容，不备份数据", "C. 数据库的所有恢复模式都支持日志备份", "D. 一般情况下，日志备份是最耗费时间的"], "a": "B"},
+  {"id": 91, "q": "下列属于数据模型三要素的是。", "o": ["A. 数据库、数据库管理系统和操作系统", "B. 数据库、数据库管理系统和应用程序", "C. 数据库、数据库管理系统和数据库文件", "D. 数据结构、数据操作和数据完整性约束"], "a": "D"},
+  {"id": 92, "q": "下列关于关系运算中选择运算的说法，正确的是。", "o": ["A. 选择运算是从垂直方向选取表中的若干列", "B. 选择运算是从水平方向选取表中满足条件的记录", "C. 进行选择运算的两个表必须结构相同", "D. 进行选择运算时要求两个表中必须有同名列"], "a": "B"},
+  {"id": 93, "q": "下列类型中，属于浮点类型的是。", "o": ["A. numeric", "B. int", "C. datetime", "D. real"], "a": "D"},
+  {"id": 94, "q": "对 char(10)类型的列，若存储“中国”，其占用的字节数是。", "o": ["A. 2", "B. 4", "C. 10", "D. 20"], "a": "C"},
+  {"id": 95, "q": "下列条件子句中，能够筛选出价格不在 100~200（不包括边界值）的是。", "o": ["A. Where 价格 NOT BETWEEN 100 AND 200", "B. Where 价格 BETWEEN NOT 100 AND 200", "C. Where 价格 NOT BETWEEN 101 AND 201", "D. Where 价格 BETWEEN NOT 101 AND 201"], "a": "A"},
+  {"id": 96, "q": "现要统计选课表中 C01 课程的总成绩，下列语句中正确的是。", "o": ["A. SELECT COUNT(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "B. SELECT COUNT(\\*) FROM 选课表 WHERE 课程号 = 'C01'", "C. SELECT SUM(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "D. SELECT SUM(\\*) FROM 选课表 WHERE 课程号 = 'C01'"], "a": "C"},
+  {"id": 97, "q": "下列关于非聚集索引的说法，正确的是。", "o": ["A. 在一个表上可以建立多个非聚集索引", "B. 在一个表上最多只能建立一个非聚集索引", "C. 非聚集索引必须在聚集索引之后建立", "D. 建立非聚集索引后，数据会按非聚集索引键值排序"], "a": "A"},
+  {"id": 98, "q": "设有图书销售表（书号，销售时间，销售数量，销售总价），设同一时间可销售多种图书， 但同一图书同一时间只能销售一次。其中适合作为主键的是。", "o": ["A. 仅书号", "B. 仅销售时间", "C. 书号或者是销售时间", "D. （书号，销售时间）"], "a": "D"},
+  {"id": 99, "q": "设要查询不姓“张”的学生，下列条件子句中正确的是。", "o": ["A. Where 姓名 != '张%'", "B. Where 姓名 LIKE '!张%'", "C. Where 姓名 NOT LIKE '张%'", "D. Where 姓名 LIKE NOT '张%'"], "a": "C"},
+  {"id": 100, "q": "下列表达式中，与“年龄 NOT BETWEEN 20 AND 30”等价的是。", "o": ["A. 年龄 > 20 AND 年龄 < 30", "B. 年龄 > 20 OR 年龄 < 30", "C. 年龄 < 20 AND 年龄 > 30", "D. 年龄 < 20 OR 年龄 > 30"], "a": "D"},
+  {"id": 101, "q": "下列关于视图的说法，错误的是。", "o": ["A. 只能在基本表上建立视图，不能在视图上再建立视图", "B. 通过视图查询数据时最终都落实到对基本表的查询", "C. 视图在一定程度上提供了数据的逻辑独立性", "D. 视图提供了一定的安全控制机制"], "a": "A"},
+  {"id": 102, "q": "数据库中一个事务的执行不能被其他事务干扰，这个特性称为事务的。", "o": ["A. 一致性", "B. 持久性", "C. 隔离性", "D. 原子性"], "a": "C"},
+  {"id": 103, "q": "下列关于 SQL Server 日志备份的说法，正确的是。", "o": ["A. 对数据库进行的第一次备份可以是日志备份", "B. 日志备份仅备份数据库的日志内容，不备份数据", "C. 数据库的所有恢复模式都支持日志备份", "D. 一般情况下，日志备份是最耗费时间的"], "a": "B"},
+  {"id": 104, "q": "下列关于触发器的说法，正确的是。", "o": ["A. 触发器是由用户调用执行的一段代码", "B. 触发器主要用于实现复杂的数据约束", "C. 在定义触发器的代码中不能包含 INSERT 语句", "D. 引发触发器执行的操作可以是 INSERT、DELETE、UPDATE 和 SELECT"], "a": "B"},
+  {"id": 105, "q": "下列声明并创建 Recordset 对象的语句，正确的是。", "o": ["A. Dim ADOcn As New Recordset", "B. Dim ADOcn As Recordset", "C. Declare ADOcn As New Recordset", "D. Declare ADOcn As Recordset"], "a": "A"},
+  {"id": 106, "q": "不属于组织层数据模型的是。", "o": ["A. 层次模型", "B. 网状模型", "C. 关系模型", "D. 概念模型"], "a": "D"},
+  {"id": 107, "q": "在用数据模型描述数据时，一般要求数据模型要满足三个要求。不属于数据模型应满足 要求的是。", "o": ["A. 能够描述并发数据", "B. 能够真实地模拟现实世界", "C. 容易被业务人员理解", "D. 能够方便地在计算机上实现"], "a": "A"},
+  {"id": 108, "q": "属于面向用户信息需求设计的是。", "o": ["A. 外模式", "B. 内模式", "C. 模式", "D. 模式间的映像"], "a": "A"},
+  {"id": 109, "q": "关于关系运算中选择运算的说法，正确的是。", "o": ["A. 选择运算是从垂直方向选取表中的若干列", "B. 选择运算是从水平方向选取表中满足条件的记录", "C. 进行选择运算的两个表必须结构相同", "D. 进行选择运算时要求两个表中必须有同名列"], "a": "B"},
+  {"id": 110, "q": "若关系模式中不存在复合数据项，则此关系模式一定属于。", "o": ["A. 第一范式", "B. 第二范式", "C. 第三范式", "D. 第四范式"], "a": "A"},
+  {"id": 111, "q": "属于 SQL Server 推荐的日志文件扩展名的是。", "o": ["A. .data", "B. .mdf", "C. .ndf", "D. .ldf"], "a": "D"},
+  {"id": 112, "q": "属于数据控制操作的是。", "o": ["A. REVOKE", "B. INSERT", "C. DROP", "D. SELECT"], "a": "A"},
+  {"id": 113, "q": "属于浮点类型的是。", "o": ["A. numeric", "B. int", "C. datetime", "D. real"], "a": "D"},
+  {"id": 114, "q": "用于定义主键约束的是。", "o": ["A. NOT NULL", "B. DEFAULT", "C. PRIMARY KEY", "D. FOREIGN KEY"], "a": "C"},
+  {"id": 115, "q": "在条件子句中，能够筛选出价格在 100~200（包括边界值）的是。", "o": ["A. Where 价格 >= 100 OR 价格 <= 200", "B. Where 价格 IN(100..200)", "C. Where 价格 BETWEEN 200 AND 100", "D. Where 价格 >= 100 AND 价格 <= 200"], "a": "D"},
+  {"id": 116, "q": "现要统计选课表中 C01 课程的总成绩，正确的语句是。", "o": ["A. SELECT COUNT(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "B. SELECT COUNT(\\*) FROM 选课表 WHERE 课程号 = 'C01'", "C. SELECT SUM(成绩) FROM 选课表 WHERE 课程号 = 'C01'", "D. SELECT SUM(\\*) FROM 选课表 WHERE 课程号 = 'C01'"], "a": "C"},
+  {"id": 117, "q": "查询年龄最大的前 3 位学生的姓名和年龄的语句，正确的是。", "o": ["A. SELECT TOP 3 姓名, 年龄 FROM 学生表", "B. SELECT TOP 3 姓名, 年龄 FROM 学生表 ORDER BY 年龄", "C. SELECT TOP 3 姓名, 年龄 FROM 学生表 ORDER BY 年龄 DESC", "D. SELECT TOP 3 WITH TIES 姓名, 年龄 FROM 学生表"], "a": "C"},
+  {"id": 118, "q": "对 Student(Sno,Sname)和 SC(Sno,Cno,Grade)表,查询考试成绩大于 75 分的学生的学号 和姓名，正确的语句是。", "o": ["A. SELECT Sno, Sname FROM SC WHERE Grade>75", "B. SELECT Sno, Sname FROM Student WHERE Grade>75", "C. SELECT Sno, Sname FROM Student WHERE Sno IN ( SELECT Sno FROM SC WHERE Grade>75 )", "D. SELECT Sno, Sname FROM Student WHERE Sno FROM SC AND Grade>75"], "a": "C"},
+  {"id": 119, "q": "给 Student(Sno,Sname,Ssex,Sage)表（Sage 为整型，其他均为字符型）插入一条新记录， 学号为“20160203”，姓名：李小红，性别：女，年龄：18。正确的语句是。", "o": ["A. INSERT INTO Student ('20160203', '李小红', '女', 18)", "B. INSERT Student VALUES('20160203', '李小红', '女', '18')", "C. INSERT INTO Student VALUES('20160203', '李小红', '女', 18)", "D. INSERT INTO Student VALUES('20160203', 李小红, 女, 18)"], "a": "C"},
+  {"id": 120, "q": "设有 Student(Sno,Sname,Ssex,Sage)，给所有学生年龄增加 1 岁，正确的语句是。", "o": ["A. UPDATE Student Sage = Sage + 1", "B. INSERT INTO Student VALUES Sage = Sage + 1", "C. UPDATE Student SET Sage = Sage + 1", "D. INSERT INTO Student SET Sage = Sage + 1"], "a": "C"},
+  {"id": 121, "q": "关于视图的说法，正确的是。", "o": ["A. 通过视图可以提高数据查询效率", "B. 视图提供了数据的逻辑独立性", "C. 视图只能建立在基本表上", "D. 定义视图的语句可以包含数据更改语句"], "a": "B"},
+  {"id": 122, "q": "关于索引的说法，错误的是。", "o": ["A. 索引由索引项组成，索引项只能由表中的一个列组成", "B. 聚集索引对数据进行物理排序", "C. 非聚集索引不对数据进行物理排序", "D. 唯一索引可以确保索引列不包含重复的值"], "a": "A"},
+  {"id": 123, "q": "事务一旦提交，其对数据的更改就是永久的，这个特性称为事务的。", "o": ["A. 一致性", "B. 持久性", "C. 隔离性", "D. 原子性"], "a": "B"},
+  {"id": 124, "q": "一个银行营业所可以有多个客户，一个客户也可以在多个营业所进行存取款业务，则 客户和银行营业所之间的联系是。", "o": ["A. 一对一", "B. 一对多", "C. 多对一", "D. 多对多"], "a": "D"},
+  {"id": 125, "q": "声明并创建 Connection 对象的语句，正确的是。", "o": ["A. Dim ADOcn As New Connection", "B. Dim ADOcn As Connection", "C. Declare ADOcn As New Connection", "D. Declare ADOcn As Connection"], "a": "A"},
+  {"id": 126, "q": "下列不属于数据库管理系统功能的是", "o": ["A. 数据查询功能", "B. 数据更改功能", "C. 磁盘文件管理功能", "D. 数据控制功能"], "a": "C"},
+  {"id": 127, "q": "下列属于数据物理独立性的是", "o": ["A. 当内模式发生变化时，保持模式不变", "B. 当模式发生变化时，保持内模式不变", "C. 当模式发生变化时，保持外模式不变", "D. 当外模式发生变化时，保持模式不变"], "a": "A"},
+  {"id": 128, "q": "关于关系数据模型的说法，正确的是", "o": ["A. 关系数据模型属于概念层数据模型", "B. 关系数据模型采用的数据结构是二维表", "C. 关系数据模型由实体、属性和联系组成", "D. 关系数据模型不能表达多对多联系"], "a": "B"},
+  {"id": 129, "q": "下列关系代数运算中，进行列选择的运算是", "o": ["A. 选择运算", "B. 投影运算", "C. 连接运算", "D. 并运算"], "a": "B"},
+  {"id": 130, "q": "在关系数据库中，将 2NF 的关系模式规范化到 3NF，通常采用的方法是", "o": ["A. 设置主键", "B. 设置外键", "C. 分解关系模式", "D. 合并关系模式"], "a": "C"},
+  {"id": 131, "q": "下列关于主键的说法，正确的是", "o": ["A. 一个关系模式可以有多个主键", "B. 主键列的值不能重复，但允许有 NULL 值", "C. 主键只能由 1 个列组成", "D. 主键可以由多个列共同组成"], "a": "D"},
+  {"id": 132, "q": "下列关于外键的说法，正确的是", "o": ["A. 一个表只能有一个外键", "B. 外键的数据类型与被引用的主键列的数据类型兼容即可", "C. 可以先定义外键，后定义被引用的主键列", "D. 一个表可以有多个外键"], "a": "D"},
+  {"id": 133, "q": "下列删除表的语句，正确的是", "o": ["A. DROP TABLE", "B. DELETE TABLE", "C. ALTER TABLE", "D. UPDATE TABLE"], "a": "A"},
+  {"id": 134, "q": "对 NCHAR(10)类型的数据，系统为其分配的存储空间是", "o": ["A. 固定的 10 个字节 2", "B. 固定的 20 个字节", "C. 按实际字符个数分配字节数", "D. 按实际字符个数的 2 倍分配字节数"], "a": "B"},
+  {"id": 135, "q": "设要查询姓“张”且名字是 2 个汉字的学生，下列条件子句中正确的是", "o": ["A. WHERE 姓名 LIKE '张%'", "B. WHERE 姓名 LIKE '张\\_'", "C. WHERE 姓名 = '张%'", "D. WHERE 姓名 = '张\\_'"], "a": "B"},
+  {"id": 136, "q": "现要统计选课表中 C01 课程的平均成绩，正确的语句是", "o": ["A. SELECT AVG(\\*) FROM 选课表 WHERE 课程号 = 'C01'", "B. SELECT AVG(C01) FROM 选课表 WHERE 课程号 = 'C01'", "C. SELECT AVG(课程号) FROM 选课表 WHERE 课程号 = 'C01'", "D. SELECT AVG(成绩) FROM 选课表 WHERE 课程号 = 'C01'"], "a": "D"},
+  {"id": 137, "q": "下列关于 TOP 的说法，正确的是", "o": ["A. TOP 10 返回的结果有可能多于 10 行数据", "B. TOP 10 返回的结果一定是 10 行数据", "C. TOP 10 percent 的作用是得到查询结果的前 10 行数据，并且包含并列的情况", "D. TOP 10 with ties 的作用是返回查询结果的前 10%行数据"], "a": "B"},
+  {"id": 138, "q": "查询年龄最小的职工姓名，正确的语句是", "o": ["A. SELECT 姓名 FROM 职工表 WHERE 年龄 = ( SELECT TOP 1 年龄 FROM 职工表 )", "B. SELECT 姓名 FROM 职工表 WHERE 年龄 = ( SELECT TOP 1 年龄 FROM 职工表 ORDER BY 年龄 DESC )", "C. SELECT 姓名 FROM 职工表 WHERE 年龄 = ( SELECT TOP 1 年龄 FROM 职工表 ORDER BY 年龄 ASC )", "D. SELECT 姓名 FROM 职工表 WHERE 姓名 = ( SELECT TOP 1 WITH TIES 姓名 FROM 职工表 )"], "a": "C"},
+  {"id": 139, "q": "给 T(c1, c2, c3)表插入一条新记录，c1 列为“111”，c2 列为“112”，c3 列空缺。下列 语句正确的是", "o": ["A. INSERT INTO T ('111', '112', 'null')", "B. INSERT INTO T ('111', '112'', null)", "C. INSERT INTO T VALUES('111', '112', null)", "D. INSERT INTO T VALUES('111', '112', 'null')"], "a": "C"},
+  {"id": 140, "q": "设有选课（学号，课程号，成绩），现要删除“S001”和“S002”两个学生的选课记 录，正确的语句是", "o": ["A. DELETE 选课 WHERE 学号 = 'S001' AND 'S002'", "B. DELETE 选课 WHERE 学号 = 'S001' AND 学号 = 'S002'", "C. DELETE 选课 WHERE 学号 = 'S001' OR 'S002'", "D. DELETE 选课 WHERE 学号 = 'S001' OR 学号 = 'S002'"], "a": "D"},
+  {"id": 141, "q": "下列关于视图的说法，正确的是", "o": ["A. 视图对应数据库三级模式中的模式", "B. 视图是面向数据库管理系统设计的", "C. 视图是面向全体用户的信息需求设计的", "D. 视图是面向特定用户的信息需求设计的 3"], "a": "D"},
+  {"id": 142, "q": "关于非聚集索引的说法，正确的是", "o": ["A. 在一个表上可以建立多个非聚集索引", "B. 在一个表上最多只能建立一个非聚集索引", "C. 非聚集索引有利于提高数据删除的效率", "D. 非聚集索引有利于提高数据插入的效率"], "a": "A"},
+  {"id": 143, "q": "事务的一致性是指", "o": ["A. 事务中的操作可以做，也可以不做", "B. 事务中的操作只要提交，其对数据库的更改就是永久的", "C. 事务可以使数据库从一个一致性状态到另一个一致性状态", "D. 事务可以保证数据库中的数据与完整性约束保持一致"], "a": "C"},
+  {"id": 144, "q": "在 E-R 图中，实体使用", "o": ["A. 椭圆框", "B. 多边形框", "C. 菱形块", "D. 矩形框"], "a": "D"},
+  {"id": 145, "q": "实体 A 与实体 B 之间是一对多联系，表示", "o": ["A. 实体 A 中的每个实例在实体 B 中必须至少有 2 个实例与其对应", "B. 实体 A 中的每个实例在实体 B 中可以有多个实例与其对应", "C. 实体 B 中的每个实例在实体 A 中必须至少有 2 个实例与其对应", "D. 实体 B 中的每个实例在实体 A 中可以有多个实例与其对应"], "a": "B"},
+];
+
+const DB_TF = [
+  {"id": 201, "q": "更改数据操作属于数据的静态特征。", "a": "×"},
+  {"id": 202, "q": "关系数据模型的数据结构是简单二维表。", "a": "√"},
+  {"id": 203, "q": "数据库三级模式中的内模式又称为存储模式，描述数据的物理存储。", "a": "√"},
+  {"id": 204, "q": "一个关系模式只能包含一个候选键。", "a": "×"},
+  {"id": 205, "q": "SQL Server 2008 最核心的服务是 SSMS。", "a": "×"},
+  {"id": 206, "q": "SQL Server 2008 中，用户创建的数据库的大小不能小于 9MB。", "a": "×"},
+  {"id": 207, "q": "数据操作功能用于控制用户对数据库的操作权限。", "a": "×"},
+  {"id": 208, "q": "RETURN 的作用是按照条件退出。", "a": "×"},
+  {"id": 209, "q": "不管对表进行什么类型的操作，在表上建立的索引越多越能提高查询效率。", "a": "×"},
+  {"id": 210, "q": "SQL Server 2008 中，当登录账户成为某数据库的合法用户之后，其对该数据库中的用 户数据和对象自动拥有各种操作权限。", "a": "×"},
+  {"id": 211, "q": "对数据取值范围的约束属于数据的动态特征。", "a": "×"},
+  {"id": 212, "q": "数据库中三个模式之间的映像是由数据库管理系统自动实现的。", "a": "√"},
+  {"id": 213, "q": "数据库三级模式中的外模式是面向全体用户的数据需求设计的。", "a": "×"},
+  {"id": 214, "q": "限制“年龄”列取值范围在 0-160 的约束表达式是：check(年龄 in 0-160)。", "a": "×"},
+  {"id": 215, "q": "如果存在非主属性对主键的部分函数依赖，则关系模式不是 2NF 的。", "a": "√"},
+  {"id": 216, "q": "若一个学校有 800 余学生，学号用数字字符表示，考虑到学校未来发展，学生人数有可 能过千，学号的长度最好设为 4 位。", "a": "√"},
+  {"id": 217, "q": "NULL 代表当前未确定或者不知道的值", "a": "√"},
+  {"id": 218, "q": "事务一致性是指数据库中的一个事务的执行不能被其他事务干扰。", "a": "×"},
+  {"id": 219, "q": "在 SQL Server 中，可以手工扩大数据文件和日志文件的空间。", "a": "√"},
+  {"id": 220, "q": "在进行数据库逻辑结构设计时，通常不需要考虑所使用的数据库管理系统。", "a": "×"},
+  {"id": 221, "q": "在数据库三级模式中，外模式到模式的映像提供了数据的物理独立性。", "a": "×"},
+  {"id": 222, "q": "数据库的概念设计通常与具体的数据库管理系统无关。", "a": "√"},
+  {"id": 223, "q": "实体完整性约束通常用主键实现。", "a": "√"},
+  {"id": 224, "q": "通常应该在频繁进行更新操作的列上建立非聚集索引。", "a": "×"},
+  {"id": 225, "q": "在 SQL Server 中，同一个数据库的不同数据文件必须存放在不同的位置。", "a": "×"},
+  {"id": 226, "q": "在 SQL Server 中，不允许删除正在被用户使用的数据库。", "a": "√"},
+  {"id": 227, "q": "当登录账户成为某数据库的合法用户之后，其对该数据库中的用户数据和对象自动拥 有各种操作权限。", "a": "×"},
+  {"id": 228, "q": "数据库三级模式中的外模式是面向全体用户的数据需求设计的。", "a": "×"},
+  {"id": 229, "q": "E-R 图中的“E”表示的是实体。", "a": "√"},
+  {"id": 230, "q": "Recordset 对象是数据表的查询结果，通常可使用它进行数据的插入操作。 三、", "a": "×"},
+  {"id": 231, "q": "关系数据模型的数据结构是简单二维表。", "a": "√"},
+  {"id": 232, "q": "SQL Server 数据库中的 NULL 值（空值）表示的是“0”值", "a": "×"},
+  {"id": 233, "q": "使用 FOREIGN KEY 约束可以实现参照完整性约束。", "a": "√"},
+  {"id": 234, "q": "索引一般来说可以提高数据增、删、改、查的效率。", "a": "×"},
+  {"id": 235, "q": "SQL Server 允许将一行数据存储在多个数据页上。", "a": "×"},
+  {"id": 236, "q": "用户创建的数据库的大小不能小于 3MBA。", "a": "√"},
+  {"id": 237, "q": "VB 提供了三种数据库访问引擎，分别是 Jet 引擎、ODBC 和 OLE DB，目前主要使用的 是 OLE DB。", "a": "√"},
+  {"id": 238, "q": "数据库三级模式中的模式是面向全体用户的数据需求设计的。", "a": "√"},
+  {"id": 239, "q": "如果使用 Connection 对象建立与数据库的连接，在声明对象之后建立数据库连接的方 法是 Create。", "a": "×"},
+  {"id": 240, "q": "SQL Server 中的“简单恢复模式”不支持对数据库进行完整备份。 三、", "a": "×"},
+  {"id": 241, "q": "实体完整性约束通常用主键实现。", "a": "√"},
+  {"id": 242, "q": "如果存在非主属性对主键的部分函数依赖，则关系模式不是 2NF 的。", "a": "√"},
+  {"id": 243, "q": "数据控制功能用于定义、修改数据库中的对象。", "a": "×"},
+  {"id": 244, "q": "定义“开关状态”列的类型为 char(2)，并为该列提供默认值“关”的子句是：", "a": "×"},
+  {"id": 245, "q": "DEFAULT 只能在“列级完整性约束定义”处定义。", "a": "√"},
+  {"id": 246, "q": "存储过程的参数有输入参数和输出参数两种。", "a": "√"},
+  {"id": 247, "q": "SQL Server 不允许将同一个数据库的数据文件和日志文件存储在相同的位置。", "a": "×"},
+  {"id": 248, "q": "事务日志备份既备份数据库的日志记录也备份数据库的数据。", "a": "×"},
+  {"id": 249, "q": "设计局部 E-R 图属于逻辑设计的任务。", "a": "×"},
+  {"id": 250, "q": "如果使用 Connection 对象建立与数据库的连接，在声明对象之后建立数据库连接的方 法是 Create。", "a": "×"},
+  {"id": 251, "q": "数据库三级模式中，外模式到模式的映像提供了数据的逻辑独立性。", "a": "√"},
+  {"id": 252, "q": "在进行数据库概念结构设计时，要充分考虑所使用的数据库管理系统。", "a": "×"},
+  {"id": 253, "q": "一个关系模式只能包含一个候选键。", "a": "×"},
+  {"id": 254, "q": "B /S 模式的开发、维护工作主要集中在服务器端，可减轻异地用户的维护成本。", "a": "√"},
+  {"id": 255, "q": "SQL Server 不允许将同一个数据库的数据文件和日志文件存储在相同的位置。", "a": "×"},
+  {"id": 256, "q": "在 SQL Server 中，可以手工扩大数据文件和日志文件的空间。", "a": "√"},
+  {"id": 257, "q": "具有数据更改权限的用户都自动具有该数据的查询权限。", "a": "×"},
+  {"id": 258, "q": "设 ADOrs 是一个 Recordset 对象，则 ADOrs(\"学号\")表示得到“学号”列的值。", "a": "√"},
+  {"id": 259, "q": "在数据库设计中，通常是先进行逻辑结构设计，然后再进行概念结构设计。", "a": "×"},
+  {"id": 260, "q": "SQL Server 中的“简单恢复模式”不支持对数据库进行日志备份。 三、", "a": "√"},
+  {"id": 261, "q": "数据库只需要反映数据本身的内容，数据库系统反映数据之间的联系。", "a": "×"},
+  {"id": 262, "q": "关系数据模型是一种组织层数据模型。", "a": "√"},
+  {"id": 263, "q": "选择、投影和连接操作属于传统的关系运算。", "a": "×"},
+  {"id": 264, "q": "SQL Server 最核心的服务是 SSMS。", "a": "×"},
+  {"id": 265, "q": "CHECK 约束用于提供列的默认值。", "a": "×"},
+  {"id": 266, "q": "定义视图时，可以指定视图的全部列名。", "a": "√"},
+  {"id": 267, "q": "不管对表进行什么类型的操作，在表上建立的索引越多越能提高查询效率。", "a": "×"},
+  {"id": 268, "q": "存储在客户端的代码并可以调用执行的就是存储过程。", "a": "×"},
+  {"id": 269, "q": "当登录账户成为某数据库的合法用户之后，其对该数据库中的用户数据和对象自动拥有 各种操作权限。", "a": "×"},
+  {"id": 270, "q": "数据库设计中的行为设计主要是描述数据库的结构。 三、", "a": "×"},
+  {"id": 271, "q": "SSMS 只支持用图形化方法访问数据库，不支持用编写语句的方法访问数据库。", "a": "×"},
+  {"id": 272, "q": "数据库三级模式中，外模式到模式的映像提供了数据的逻辑独立性。", "a": "√"},
+  {"id": 273, "q": "若一个学校有 900 余学生，学号用数字字符表示，考虑到学校未来发展，学生人数 有可能过千，学号的长度最好设为 4 位。", "a": "√"},
+  {"id": 274, "q": "“Sage TINYINT CHECK(Sage>=22 AND Sage<=60)”限制 Sage 列的取值只能在22 到60 之间。", "a": "√"},
+  {"id": 275, "q": "使用索引的一个优点是，在对数据进行插入、更改和删除操作时，不需要对索引进 行相应维护，就可以使索引与数据保持一致。", "a": "×"},
+  {"id": 276, "q": "ROLLBACK 表示事务正常结束，COMMIT 表示事务中的全部操作被撤销。", "a": "×"},
+  {"id": 277, "q": "实体完整性约束通常用主键实现。", "a": "√"},
+  {"id": 278, "q": "在进行数据库逻辑结构设计时，通常不需要考虑所使用的数据库管理系统。", "a": "×"},
+  {"id": 279, "q": "SQL Server 允许将一行数据存储在多个数据页上。", "a": "×"},
+  {"id": 280, "q": "当登录账户成为某数据库的合法用户之后，其对该数据库中的用户数据和对象自动 拥有各种操作权限。", "a": "×"},
+];
+</script>
+
 <!-- ========== 主逻辑 ========== -->
 <script>
 // ========== 全局状态 ==========
@@ -4482,6 +4721,7 @@ function switchCourse(c) {
   tabs[1].classList.toggle('active', c === 'os');
   tabs[2].classList.toggle('active', c === 'se');
   tabs[3].classList.toggle('active', c === 'net');
+  tabs[4].classList.toggle('active', c === 'db');
   switchTab(0);
 }
 
@@ -4522,6 +4762,7 @@ function renderRef(C) {
   if (curCourse === 'ds') renderDS_Ref(C);
   else if (curCourse === 'se') renderSE_Ref(C);
   else if (curCourse === 'net') renderNET_Ref(C);
+  else if (curCourse === 'db') renderDB_Ref(C);
   else renderOS_Ref(C);
 }
 
@@ -4642,6 +4883,50 @@ function renderOS_RefType(t, btn) {
         h += '<div class="mi correct">' + ansLetter + '-' + letterLabel + '. ' + eh(m.right[ri]) + '</div>';
       }
       h += '</div></div></div>';
+    }
+  }
+  document.getElementById('refBody').innerHTML = h;
+}
+
+// ========== 数据库应用技术：答案参考 ==========
+function renderDB_Ref(C) {
+  var h = '<div style="text-align:center;color:#2e7d32;margin-bottom:8px;font-size:17px;font-weight:600">&#128190; 数据库应用技术 —— 答案参考</div>';
+  h += '<div style="text-align:center;color:#999;margin-bottom:16px;font-size:13px">单选题 ' + DB_SC.length + ' 题 &middot; 判断题 ' + DB_TF.length + ' 题</div>';
+  h += '<div id="refFlt" class="btn-row" style="margin-bottom:16px">';
+  h += '<button class="btn btn-pri" onclick="renderDB_RefType(&apos;sc&apos;,this)">单选题</button>';
+  h += '<button class="btn btn-sec" onclick="renderDB_RefType(&apos;tf&apos;,this)">判断题</button>';
+  h += '</div><div id="refBody"></div>';
+  C.innerHTML = h;
+  renderDB_RefType('sc');
+}
+
+function renderDB_RefType(t, btn) {
+  var btns = document.querySelectorAll('#refFlt .btn');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = 'btn btn-sec'; }
+  if (btn) btn.className = 'btn btn-pri';
+  var h = '';
+  if (t === 'sc') {
+    h += '<div style="font-weight:600;color:#2e7d32;margin-bottom:12px">单选题（共 ' + DB_SC.length + ' 题）</div>';
+    for (var si = 0; si < DB_SC.length; si++) {
+      var q = DB_SC[si];
+      h += '<div class="q-card"><span class="q-num">' + q.id + '</span><span class="q-text">' + eh(q.q) + '</span>';
+      h += '<div class="q-opts">';
+      for (var oi = 0; oi < q.o.length; oi++) {
+        var opt = q.o[oi];
+        var firstChar = opt.charAt(0);
+        var isCorrect = (firstChar === q.a);
+        var cls = isCorrect ? ' correct' : '';
+        h += '<div class="q-opt' + cls + '">' + eh(opt) + '</div>';
+      }
+      h += '</div></div>';
+    }
+  } else {
+    h += '<div style="font-weight:600;color:#2e7d32;margin-bottom:12px">判断题（共 ' + DB_TF.length + ' 题）</div>';
+    for (var ti = 0; ti < DB_TF.length; ti++) {
+      var q = DB_TF[ti];
+      var ansText = (q.a === '\u221a') ? '&#10004; 正确' : '&#10008; 错误';
+      h += '<div class="q-card"><span class="q-num">' + q.id + '</span><span class="q-text">' + eh(q.q) + '</span>';
+      h += '<div style="margin-top:8px;padding:4px 12px;background:#fff5f5;border-left:3px solid #f44336;border-radius:0 8px 8px 0;color:#c62828;font-weight:600;font-size:13px">&#9989; ' + ansText + '</div></div>';
     }
   }
   document.getElementById('refBody').innerHTML = h;
@@ -4855,6 +5140,30 @@ function renderStart(C) {
     h += '<div class="btn-row"><button class="btn btn-pri" onclick="startNET_MT()" style="padding:12px 40px;font-size:15px;background:linear-gradient(135deg,#8e24aa,#6a1b9a)">&#128279; 配伍题专项测验</button></div>';
     h += '<div class="btn-row"><button class="btn btn-pri" onclick="startNET_CALC()" style="padding:12px 40px;font-size:15px;background:linear-gradient(135deg,#ef6c00,#e65100)">&#128290; 计算选择题专项</button></div>';
     h += '<p style="text-align:center;color:#999;margin:8px 0 0;font-size:13px">配伍题 ' + NET_MT.length + ' 组 · 计算选择题 ' + NET_CALC.length + ' 道（含子网划分、IP地址等）</p>';
+    C.innerHTML = h;
+  } else if (curCourse === 'db') {
+    var totalDB = DB_SC.length + DB_TF.length;
+    var allDBIds = [];
+    for (var dsi = 0; dsi < DB_SC.length; dsi++) { allDBIds.push('sc_' + DB_SC[dsi].id); }
+    for (var dti = 0; dti < DB_TF.length; dti++) { allDBIds.push('tf_' + DB_TF[dti].id); }
+    var testedDB = getTested();
+    var coveredDB = 0;
+    for (var dci = 0; dci < allDBIds.length; dci++) {
+      if (testedDB.indexOf(allDBIds[dci]) !== -1) coveredDB++;
+    }
+    var uncoveredDB = totalDB - coveredDB;
+    var wb = getWB();
+    var wKeysDB = Object.keys(wb);
+    var h = '<div class="sg">';
+    h += '<div class="sc"><div class="sn">' + DB_SC.length + '</div><div class="sl">单选题</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#2e7d32">' + DB_TF.length + '</div><div class="sl">判断题</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#7b1fa2">' + coveredDB + '</div><div class="sl">已覆盖题目</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#f57c00">' + uncoveredDB + '</div><div class="sl">未抽取题目</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#e65100">' + wKeysDB.length + '</div><div class="sl">错题数</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#1976d2">' + examRound + '</div><div class="sl">已考轮次</div></div>';
+    h += '</div>';
+    h += '<p style="text-align:center;color:#666;margin:16px 0;font-size:14px">每轮随机抽取 15 题（单选+判断），其中最多 5 道错题（随机选取），答对的错题自动移除</p>';
+    h += '<div class="btn-row"><button class="btn btn-pri" onclick="startDB()" style="padding:14px 48px;font-size:16px;background:linear-gradient(135deg,#66bb6a,#2e7d32)">&#9999; 开始考试</button></div>';
     C.innerHTML = h;
   } else {
     var totalOS = OS_SC.length + OS_TF.length;
@@ -5292,6 +5601,221 @@ function submitOS() {
   h += '<div style="color:#555;font-size:15px">答对 ' + cor + ' 题 / 共 ' + examQs.length + ' 题</div>';
   if (cor === examQs.length) h += '<div style="color:#2e7d32;margin-top:10px;font-size:15px">&#127881; 满分！太棒了！</div>';
   h += '<div class="btn-row"><button class="btn btn-pri" style="background:linear-gradient(135deg,#43a047,#2e7d32);margin-right:10px" onclick="startOS()">&#8635; 再来一轮</button>';
+  h += '<button class="btn btn-sec" onclick="switchTab(2)">&#128214;&#9961; 查看错题本</button></div></div>';
+  C.innerHTML = h;
+}
+
+// --- 数据库应用技术考试（单选+判断）---
+function getDBQuestion(id, type) {
+  if (type === 'sc') {
+    for (var i = 0; i < DB_SC.length; i++) { if (DB_SC[i].id === id) return DB_SC[i]; }
+  } else {
+    for (var j = 0; j < DB_TF.length; j++) { if (DB_TF[j].id === id) return DB_TF[j]; }
+  }
+  return null;
+}
+
+function startDB() {
+  var all = [];
+  for (var sci = 0; sci < DB_SC.length; sci++) { all.push({id: DB_SC[sci].id, type: 'sc'}); }
+  for (var tfi = 0; tfi < DB_TF.length; tfi++) { all.push({id: DB_TF[tfi].id, type: 'tf'}); }
+  var wb = getWB();
+  var wk = Object.keys(wb);
+  var wqList = [];
+  for (var wki = 0; wki < wk.length; wki++) {
+    var wid = wk[wki];
+    for (var ai = 0; ai < all.length; ai++) {
+      if (String(all[ai].id) === wid) { wqList.push(all[ai]); break; }
+    }
+  }
+  for (var wsi = wqList.length - 1; wsi > 0; wsi--) {
+    var wsj = Math.floor(Math.random() * (wsi + 1));
+    var wtmp = wqList[wsi]; wqList[wsi] = wqList[wsj]; wqList[wsj] = wtmp;
+  }
+  var maxWQ = Math.min(5, wqList.length);
+  var pool = [];
+  var used = {};
+  for (var wi2 = 0; wi2 < maxWQ; wi2++) { pool.push(wqList[wi2]); used[String(wqList[wi2].id)] = 1; }
+  var rest = [];
+  for (var ar = 0; ar < all.length; ar++) {
+    if (!used[String(all[ar].id)]) rest.push(all[ar]);
+  }
+  for (var sr = rest.length - 1; sr > 0; sr--) {
+    var sj = Math.floor(Math.random() * (sr + 1));
+    var tmp = rest[sr]; rest[sr] = rest[sj]; rest[sj] = tmp;
+  }
+  while (pool.length < 15 && rest.length > 0) { pool.push(rest.shift()); }
+  for (var sp = pool.length - 1; sp > 0; sp--) {
+    var spj = Math.floor(Math.random() * (sp + 1));
+    var tp = pool[sp]; pool[sp] = pool[spj]; pool[spj] = tp;
+  }
+  examQs = pool.slice(0, 15);
+  examIdx = 0;
+  examAns = {};
+  examDone = false;
+  examMode = 'normal';
+  qAnswered = {}; qCorrect = {}; correctCount = 0;
+  examRound++;
+  localStorage.setItem(curCourse + '_round', examRound);
+  renderDB_Q();
+}
+
+function renderDB_Q() {
+  var C = document.getElementById('content');
+  if (examIdx >= examQs.length) { submitDB(); return; }
+  var eq = examQs[examIdx];
+  var q = getDBQuestion(eq.id, eq.type);
+  if (!q) { examIdx++; renderDB_Q(); return; }
+  var total = examQs.length;
+  var answered = Object.keys(qAnswered).length;
+  var isAnswered = !!qAnswered[q.id];
+  var h = '<div class="exam-hd"><span>第 ' + examRound + ' 轮 &middot; 第 ' + (examIdx+1) + ' 题 / 共 ' + total + ' 题 &middot; 已答对 ' + correctCount + ' 题</span>';
+  h += '<div class="exam-pg"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>已作答 ' + answered + '/' + total + '</span></div>';
+  h += '<div class="exam-pg-bar"><div class="exam-pg-fill" style="width:' + Math.round(answered/total*100) + '%"></div></div></div>';
+  h += '<button class="btn btn-sec" onclick="switchTab(1)">退出考试</button></div>';
+  var typeLabel = (eq.type === 'sc') ? '单选题' : '判断题';
+  h += '<div class="exam-q"><div class="exam-q-title">[' + typeLabel + '] ' + eh(q.q) + '</div>';
+  if (eq.type === 'sc') {
+    h += '<div class="exam-opts">';
+    for (var oi = 0; oi < q.o.length; oi++) {
+      var opt = q.o[oi];
+      var L = opt.charAt(0);
+      var sel = (examAns[q.id] === L);
+      var cls = 'exam-opt';
+      if (isAnswered) {
+        if (L === q.a) cls += ' correct';
+        else if (sel && L !== q.a) cls += ' wrong';
+      } else if (sel) {
+        cls += ' selected';
+      }
+      var clickAttr = isAnswered ? ' style="cursor:default"' : (' data-qid="' + q.id + '" data-val="' + L + '" onclick="dbSelSC(this)"');
+      h += '<div class="' + cls + '"' + clickAttr + '><span class="ol">' + L + '</span><span>' + eh(opt.substring(2)) + '</span></div>';
+    }
+    h += '</div>';
+  } else {
+    h += '<div class="tf-btns">';
+    var vals = ['&#10004;', '&#10008;'];
+    for (var vi = 0; vi < 2; vi++) {
+      var v = (vi === 0) ? '√' : '×';
+      var sel = (examAns[q.id] === v);
+      var clsBase = 'tf-btn';
+      var clsExtra = '';
+      if (isAnswered) {
+        if (v === q.a) clsExtra = ' correct';
+        else if (sel) clsExtra = ' wrong';
+      } else if (sel) {
+        clsExtra = ' selected';
+      }
+      var clickAttr2 = isAnswered ? ' disabled' : (' data-qid="' + q.id + '" data-val="' + v + '" onclick="dbSelTF(this)"');
+      h += '<button class="' + clsBase + clsExtra + '"' + clickAttr2 + '>' + vals[vi] + '</button>';
+    }
+    h += '</div>';
+  }
+  if (isAnswered) {
+    var isCorrect = qCorrect[q.id];
+    var bg = isCorrect ? '#e8f5e9' : '#ffebee';
+    var fg = isCorrect ? '#2e7d32' : '#c62828';
+    var msg = isCorrect ? '&#9989; 回答正确！' : '&#10060; 回答错误！';
+    h += '<div style="margin-top:16px;padding:12px 16px;border-radius:8px;background:' + bg + ';color:' + fg + ';font-weight:600;font-size:14px">' + msg;
+    if (!isCorrect) {
+      var rightAns = '';
+      if (eq.type === 'sc') { rightAns = q.a + '. ' + findDBOptText(q, q.a); }
+      else { rightAns = (q.a === '√') ? '正确' : '错误'; }
+      h += ' 正确答案：' + rightAns;
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<div class="btn-row">';
+  if (examIdx > 0) h += '<button class="btn btn-sec" onclick="dbPrev()">&#8592; 上一题</button>';
+  if (examIdx === total - 1) {
+    if (isAnswered) h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#66bb6a,#2e7d32)" onclick="submitDB()">&#9989; 查看成绩</button>';
+    else h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#66bb6a,#2e7d32)" disabled>请先作答</button>';
+  } else {
+    h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#66bb6a,#2e7d32)" onclick="dbNext()">下一题 &#8594;</button>';
+  }
+  h += '</div>';
+  C.innerHTML = h;
+}
+
+function findDBOptText(q, letter) {
+  for (var i = 0; i < q.o.length; i++) {
+    if (q.o[i].charAt(0) === letter) return q.o[i].substring(2);
+  }
+  return '';
+}
+
+function dbSelSC(el) {
+  var id = el.getAttribute('data-qid');
+  if (qAnswered[id]) return;
+  var L = el.getAttribute('data-val');
+  examAns[id] = L;
+  qAnswered[id] = true;
+  var eq = examQs[examIdx];
+  var q = getDBQuestion(eq.id, eq.type);
+  var isCorrect = (L === q.a);
+  qCorrect[id] = isCorrect;
+  if (isCorrect) {
+    correctCount++;
+    var wb = getWB();
+    if (wb[id]) { delete wb[id]; saveWB(wb); }
+  } else {
+    var wb = getWB();
+    if (!wb[id]) wb[id] = {count:0, type: 'sc'};
+    wb[id].count++;
+    saveWB(wb);
+  }
+  renderDB_Q();
+}
+function dbSelTF(el) {
+  var id = el.getAttribute('data-qid');
+  if (qAnswered[id]) return;
+  var v = el.getAttribute('data-val');
+  examAns[id] = v;
+  qAnswered[id] = true;
+  var eq = examQs[examIdx];
+  var q = getDBQuestion(eq.id, eq.type);
+  var isCorrect = (v === q.a);
+  qCorrect[id] = isCorrect;
+  if (isCorrect) {
+    correctCount++;
+    var wb = getWB();
+    if (wb[id]) { delete wb[id]; saveWB(wb); }
+  } else {
+    var wb = getWB();
+    if (!wb[id]) wb[id] = {count:0, type: 'tf'};
+    wb[id].count++;
+    saveWB(wb);
+  }
+  renderDB_Q();
+}
+function dbNext() { if (examIdx < examQs.length - 1) { examIdx++; renderDB_Q(); } }
+function dbPrev() { if (examIdx > 0) { examIdx--; renderDB_Q(); } }
+
+function submitDB() {
+  examDone = true;
+  var wb = getWB();
+  for (var qi = 0; qi < examQs.length; qi++) {
+    var eq = examQs[qi];
+    var sid = String(eq.id);
+    if (!qAnswered[sid]) {
+      if (!wb[sid]) wb[sid] = {count:0, type: eq.type};
+      wb[sid].count++;
+    }
+  }
+  saveWB(wb);
+  var ids = [];
+  for (var qi2 = 0; qi2 < examQs.length; qi2++) { ids.push(examQs[qi2].id); }
+  addTested(ids);
+  var cor = correctCount;
+  var score = Math.round(cor / examQs.length * 100);
+  var C = document.getElementById('content');
+  var h = '<div class="res-card"><div style="font-size:18px;color:#555">第 ' + examRound + ' 轮成绩</div>';
+  var scoreColor = (score >= 80) ? '#2e7d32' : '#e65100';
+  h += '<div class="res-score" style="color:' + scoreColor + '">' + score + '分</div>';
+  h += '<div style="color:#555;font-size:15px">答对 ' + cor + ' 题 / 共 ' + examQs.length + ' 题</div>';
+  if (cor === examQs.length) h += '<div style="color:#2e7d32;margin-top:10px;font-size:15px">&#127881; 满分！太棒了！</div>';
+  h += '<div class="btn-row"><button class="btn btn-pri" style="background:linear-gradient(135deg,#66bb6a,#2e7d32);margin-right:10px" onclick="startDB()">&#8635; 再来一轮</button>';
   h += '<button class="btn btn-sec" onclick="switchTab(2)">&#128214;&#9961; 查看错题本</button></div></div>';
   C.innerHTML = h;
 }
@@ -6101,7 +6625,7 @@ function submitOS_MT() {
 function renderWB(C) {
   var wb = getWB();
   var keys = Object.keys(wb);
-  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : '操作系统'));
+  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : (curCourse === 'db' ? '数据库应用技术' : '操作系统')));
   var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">';
   h += '<h3 style="color:#e65100;font-size:17px">&#128214;&#9961; ' + courseName + ' —— 错题本</h3>';
   h += '<button class="btn" style="background:#ef5350;color:#fff" onclick="clearWB()">&#128465;&#65039; 清空错题本</button>';
@@ -6144,6 +6668,13 @@ function renderWB(C) {
         var ncg = parseInt(ncp[1]); var nci = parseInt(ncp[2]);
         if (NET_CALC[ncg-1]) shortText = id + ' [计算] ' + NET_CALC[ncg-1].subs[nci].q;
       }
+    } else if (curCourse === 'db') {
+      var dbq = null;
+      for (var dbi = 0; dbi < DB_SC.length; dbi++) {
+        if (String(DB_SC[dbi].id) === id) { dbq = {q: DB_SC[dbi].q, t: 'sc'}; break; }
+      }
+      if (!dbq) { for (var dbi2 = 0; dbi2 < DB_TF.length; dbi2++) { if (String(DB_TF[dbi2].id) === id) { dbq = {q: DB_TF[dbi2].q, t: 'tf'}; break; } } }
+      if (dbq) shortText = id + ' [' + (dbq.t === 'sc' ? '单选' : '判断') + '] ' + dbq.q.substring(0, 70) + '...';
     } else {
       var oq = null;
       if (id.indexOf('mt_') === 0) {
@@ -6174,7 +6705,7 @@ function clearWB() { if (confirm('确定清空错题本？')) { localStorage.rem
 function renderAna(C) {
   var wb = getWB();
   var keys = Object.keys(wb);
-  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : '操作系统'));
+  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : (curCourse === 'db' ? '数据库应用技术' : '操作系统')));
   var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">';
   h += '<h3 style="color:#1565c0;font-size:17px">&#128161; ' + courseName + ' —— 错题解析</h3>';
   h += '<span style="font-size:13px;color:#999">共 ' + keys.length + ' 道错题</span>';
@@ -6262,6 +6793,38 @@ function renderAna(C) {
           var nsub = nc.subs[nci];
           h += '<div style="font-weight:600;margin-bottom:10px;font-size:14px;color:#333"><span style="background:#fff3e0;color:#e65100;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px">计算题</span>' + eh(nsub.q) + '</div>';
           h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + eh(nsub.ans) + '. ' + eh(nsub.opts[nsub.ans.charCodeAt(0)-65] || '') + '</div>';
+        }
+      }
+    } else if (curCourse === 'db') {
+      var dbsc = null;
+      for (var dbi = 0; dbi < DB_SC.length; dbi++) {
+        if (String(DB_SC[dbi].id) === id) { dbsc = DB_SC[dbi]; break; }
+      }
+      if (dbsc) {
+        h += '<div style="font-weight:600;margin-bottom:10px;font-size:14px;color:#333"><span style="background:#e8f5e9;color:#2e7d32;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px">单选题</span>' + eh(dbsc.q) + '</div>';
+        h += '<div class="q-opts" style="margin-top:8px">';
+        for (var doi = 0; doi < dbsc.o.length; doi++) {
+          var dopt = dbsc.o[doi];
+          var dfc = dopt.charAt(0);
+          var dIsCorrect = (dfc === dbsc.a);
+          var dcls = dIsCorrect ? ' correct' : '';
+          h += '<div class="q-opt' + dcls + '">' + eh(dopt) + '</div>';
+        }
+        h += '</div>';
+        var dbRightText = '';
+        for (var dri = 0; dri < dbsc.o.length; dri++) {
+          if (dbsc.o[dri].charAt(0) === dbsc.a) { dbRightText = dbsc.o[dri]; break; }
+        }
+        h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + eh(dbRightText) + '</div>';
+      } else {
+        for (var dti = 0; dti < DB_TF.length; dti++) {
+          if (String(DB_TF[dti].id) === id) {
+            var dtf = DB_TF[dti];
+            var dtfAns = (dtf.a === '√') ? '√ 正确' : '× 错误';
+            h += '<div style="font-weight:600;margin-bottom:10px;font-size:14px;color:#333"><span style="background:#fff8e1;color:#f57f17;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px">判断题</span>' + eh(dtf.q) + '</div>';
+            h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + dtfAns + '</div>';
+            break;
+          }
         }
       }
     } else {
@@ -6421,7 +6984,7 @@ function initRepoSync(token) {
 }
 
 // Real keys used by the exam system: ds_wk, os_wk, ds_tested, os_tested, ds_round, os_round
-var SYNC_KEYS = ['ds_wk', 'os_wk', 'se_wk', 'net_wk', 'ds_tested', 'os_tested', 'se_tested', 'net_tested', 'ds_round', 'os_round', 'se_round', 'net_round'];
+var SYNC_KEYS = ['ds_wk', 'os_wk', 'se_wk', 'net_wk', 'db_wk', 'ds_tested', 'os_tested', 'se_tested', 'net_tested', 'db_tested', 'ds_round', 'os_round', 'se_round', 'net_round', 'db_round'];
 
 function gatherLocalData() {
   var exp = {};
