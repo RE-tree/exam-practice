@@ -113,6 +113,9 @@ body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradi
     <div class="course-tab" onclick="switchCourse('se')">
       <span class="icon">&#128295;</span>软件工程
     </div>
+    <div class="course-tab" onclick="switchCourse('net')">
+      <span class="icon">&#127760;</span>计算机网络
+    </div>
   </div>
 
   <!-- GitHub Repo 云同步 -->
@@ -4366,6 +4369,86 @@ const SE_SUBJ = [
 ];
 </script>
 
+
+<!-- ========== 计算机网络数据 ========== -->
+<script>
+// ========== 计算机网络数据 ==========
+const NET_SC = [
+  {"id": 1, "q": "使用双绞线作为传输介质，适用于下列哪种类型的以太网（）", "o": ["A. 10Base-5", "B. 10/100Base-T", "C. 10/100Base-F", "D. 10Base-2"], "a": "B"},
+  {"id": 2, "q": "在网络上的某一台计算机发出的信息，网上其它的计算机都可以接收到，这种信息传递方式称为（）", "o": ["A. 点对点方式", "B. 组播方式", "C. 广播方式", "D. 同步方式"], "a": "C"},
+  {"id": 3, "q": "路由器是用于哪一层的设备（）", "o": ["A. 物理层", "B. 链路层", "C. 网络层", "D. 运输层"], "a": "C"},
+  {"id": 4, "q": "什么样的传输介质可以用于有强大电磁干扰的通信场合（）", "o": ["A. 电话线", "B. 同轴电缆", "C. 双绞线", "D. 光纤"], "a": "D"},
+  {"id": 5, "q": "下面哪种网络技术可以同时用于局域网和广域网（）", "o": ["A. DDN", "B. ATM", "C. 帧中继", "D. FDDI"], "a": "B"},
+  {"id": 6, "q": "指出下面的IP地址中，哪个是B类地址（）", "o": ["A. 170.23.0.1", "B. 193.0.25.37", "C. 225.21.0.11", "D. 127.19.0.23"], "a": "A"},
+  {"id": 7, "q": "因特网中的IP地址由两部分组成，后面一个部分称为（）", "o": ["A. 帧头", "B. 主机标识", "C. 正文", "D. 网络标识"], "a": "B"},
+  {"id": 8, "q": "局域网最基本的网络拓扑类型主要有（）", "o": ["A. 总线型", "B. 总线型、环型、星型", "C. 总线型、环型", "D. 总线型、星型、网状型"], "a": "B"},
+  {"id": 9, "q": "用TCP/IP协议的网络在传输信息时，如果出了错误需要报告，采用的协议是（）", "o": ["A. ICMP", "B. HTTP", "C. TCP", "D. SMTP"], "a": "A"},
+  {"id": 10, "q": "下列协议中不属于TCP/IP应用层协议的是（）", "o": ["A. SMTP", "B. UDP", "C. DNS", "D. FTP"], "a": "B"},
+  {"id": 11, "q": "计算机相互通信就是将一台计算机产生的数字信息通过（）传送给另一台计算机。", "o": ["A. 数字信道", "B. 通信信道", "C. 模拟信道", "D. 传送信道"], "a": "B"},
+  {"id": 12, "q": "采用全双工通信方式，数据传输的方向为（）", "o": ["A. 可以在两个方向上同时传输", "B. 只能在一个方向上传输", "C. 可以在两个方向上传输，但不能同时进行", "D. 以上均不对"], "a": "A"},
+  {"id": 13, "q": "在计算机通信中，把直接由计算机产生的数字信号进行传输的方式称为（）传输。", "o": ["A. 基带", "B. 宽带", "C. 频带", "D. 调制/解调"], "a": "A"},
+  {"id": 14, "q": "TCP/IP模型由下到上依次是（）", "o": ["A. 网络接口层、传输层、网络层、应用层", "B. 网络接口层、网络层、传输层、应用层", "C. 传输层、网络接口层、网络层、应用层", "D. 应用层、传输层网络、网络层、接口层"], "a": "B"},
+  {"id": 15, "q": "在计算机网络中，TCP/IP是一组（）", "o": ["A. 支持同类型的计算机网络互连的通信协议", "B. 支持异种类型的计算机网络互连的通信协议", "C. 局域网技术", "D. 广域网技术"], "a": "B"},
+  {"id": 16, "q": "指出下面的IP地址中，哪个是B类地址（）", "o": ["A. 170.23.0.1", "B. 193.0.25.37", "C. 225.21.0.11", "D. 127.19.0.23"], "a": "B"},
+  {"id": 17, "q": "以下各项中，不是数据报操作特点的是（）", "o": ["A. 每个分组自身携带有足够的信息，它的传送是被单独处理的", "B. 在整个传送过程中，不需建立虚电路", "C. 使所有分组按顺序到达目的端系统", "D. 网络节点要为每个分组做出路由选择"], "a": "C"},
+  {"id": 18, "q": "在星型局域网结构中，连接文件服务器与工作站的设备是（）", "o": ["A. 调制解调器", "B. 交换机", "C. 路由器", "D. 集线器"], "a": "D"},
+  {"id": 19, "q": "路由器主要有以下几种功能（）", "o": ["A. 网络互连、数据处理、协议转换", "B. 网络互连、包过滤、网络管理", "C. 网络互连、数据处理、网络管理", "D. 网络互连、根据MAC地址转发帧"], "a": "C"},
+  {"id": 20, "q": "一个用户若想使用电子邮件功能，应当（）", "o": ["A. 通过电话得到一个电子邮局的服务支持", "B. 使自己的计算机通过网络得到网上一个E-mail服务器的服务支持", "C. 把自己的计算机通过网络与附近的一个邮局连起来", "D. 向附近的一个邮局申请，办理建立一个自己专用的信箱"], "a": "B"},
+  {"id": 21, "q": "传输介质是网络中收发双方之间通信的物理媒介。下列传输介质中，具有很高的数据传输速率、信号衰减最小、抗干扰能力最强的是（）", "o": ["A. 电话线", "B. 同轴电缆", "C. 双绞线", "D. 光纤"], "a": "D"},
+  {"id": 22, "q": "码元速率的单位是波特，这是指（）", "o": ["A. 每秒传送的字节数", "B. 每秒传送的比特数", "C. 每秒传送的周期数", "D. 每秒可能发生的信号变化的次数"], "a": "D"},
+  {"id": 23, "q": "全双工通信支持下列（）数据流。", "o": ["A. 单一方向", "B. 多个方向", "C. 两个方向且同时", "D. 两个方向，非同时"], "a": "C"},
+  {"id": 24, "q": "传输介质一次传输一个二进制位的传输方式是（）", "o": ["A. 串行传输", "B. 单工传输", "C. 异步传输", "D. 并行传输"], "a": "A"},
+  {"id": 25, "q": "网络层的数据传输设备是（）", "o": ["A. 网卡", "B. 网桥", "C. 交换机", "D. 路由器"], "a": "D"},
+  {"id": 26, "q": "下列协议哪个不是网络层协议（）", "o": ["A. IP", "B. TCP", "C. ICMP", "D. RARP"], "a": "B"},
+  {"id": 27, "q": "下列IP地址哪个是合理的（）", "o": ["A. 123.442.20.1", "B. 123.45.67", "C. 4.6.8.10", "D. 123.0.266.1"], "a": "C"},
+  {"id": 28, "q": "下列哪个是特殊的IP地址（）", "o": ["A. 123.22.20.1", "B. 127.0.0.1", "C. 4.6.8.10", "D. 123.0.20.1"], "a": "B"},
+  {"id": 29, "q": "100Mbps快速以太网与10Mbps以太网工作原理的相同之处是（）", "o": ["A. 介质访问控制方法", "B. 物理层协议", "C. 网络层", "D. 发送时钟周期"], "a": "A"},
+  {"id": 30, "q": "在局域网组网技术中，令牌环更适合于（）环境。", "o": ["A. 通信负荷轻", "B. 实时性应用", "C. 管理要求简单", "D. 多站点高业务量应用"], "a": "D"},
+  {"id": 31, "q": "在IEEE802.4标准中，关于令牌总线（Token Bus）说法不正确的是（）", "o": ["A. 从物理结构上看它是一个总线结构的局域网", "B. 从逻辑结构上看它是一个环形结构的局域网", "C. 总线上站的实际顺序与逻辑顺序有关", "D. 从逻辑结构上看令牌是按地址的递减顺序传送到下一个站点的"], "a": "C"},
+  {"id": 32, "q": "下列关于虚拟局域网的说法不正确的是（）", "o": ["A. 是用户和网络资源的逻辑划分", "B. 虚拟局域网中的工作站可处于不同的局域网中", "C. 虚拟局域网是一种新型的局域网", "D. 虚拟局域网的划分与设备的实际物理位置无关"], "a": "C"},
+  {"id": 33, "q": "异步传输模式是（）", "o": ["A. PSTN", "B. DDN", "C. ISDN", "D. ATM"], "a": "D"},
+  {"id": 34, "q": "TCP/IP模型最底层是（）", "o": ["A. 网络接口层", "B. 应用层", "C. 网络层", "D. 传输层"], "a": "A"},
+  {"id": 35, "q": "下列哪个不属于资源子网（）", "o": ["A. 通信线路", "B. 主机", "C. 终端", "D. 联网外设"], "a": "A"},
+  {"id": 36, "q": "管理计算机通信的规则称为（）", "o": ["A. 协议", "B. 服务", "C. ASP", "D. ISO/OSI"], "a": "A"},
+  {"id": 37, "q": "下列哪一项不是局域网所具有的特点（）", "o": ["A. 较小的地理范围，一般距离为几十～几千米", "B. 高传输速率和低误码率。传输速率一般为1～100Mbps,误码率为10-8～10-11", "C. 局域网一般为单位搭建，在单位或部门内部控制使用", "D. 一般侧重共享位置准确无误及传输的安全性"], "a": "D"},
+  {"id": 38, "q": "如果用粗缆连接两台集线器，构建10BASE-T以太网，则两台机器的最远距离可达（）", "o": ["A. 500m", "B. 100m", "C. 700m", "D. 300m"], "a": "C"},
+  {"id": 39, "q": "局域网的连接设备包括（）", "o": ["A. 网卡、集线器、交换机", "B. 网卡、中继器、集线器、交换机", "C. 网卡、中继器、集线器", "D. 中继器、集线器、交换机"], "a": "B"},
+  {"id": 40, "q": "采用半双工通信方式，数据传输的方向为（）", "o": ["A. 可以在两个方向上同时传输", "B. 只能在一个方向上传输", "C. 可以在两个方向上传输，但不能同时进行", "D. 以上均不对"], "a": "C"},
+  {"id": 41, "q": "数据传输速率从本质上讲是由（）决定的。", "o": ["A. 信道长度", "B. 信道带宽", "C. 传输的数据类型", "D. 信道利用率"], "a": "B"},
+  {"id": 42, "q": "传输介质是网络中收发双方之间通信的物理媒介。下列传输介质中，具有很高的数据传输速率、信号衰减最小、抗干扰能力最强的是（）", "o": ["A. 电话线", "B. 同轴电缆", "C. 双绞线", "D. 光纤"], "a": "D"},
+  {"id": 43, "q": "国际电子电气工程师协会的英文缩写是（）", "o": ["A. IEEE", "B. ISO", "C. ITU", "D. IBM"], "a": "A"},
+  {"id": 44, "q": "数据链路层的数据传输设备是（）", "o": ["A. 网卡", "B. 网桥", "C. 网关", "D. 路由器"], "a": "B"},
+  {"id": 45, "q": "下列哪个不属于协议的组成部分（）", "o": ["A. 语义", "B. 服务", "C. 语法", "D. 同步"], "a": "B"},
+  {"id": 46, "q": "以下各项中，不是IP数据报操作特点的是（）", "o": ["A. 每个分组自身携带有足够的信息，它的传送是被单独处理的", "B. 在整个传送过程中，不需建立虚电路", "C. 使所有分组按顺序到达目的端系统", "D. 网络节点要为每个分组做出路由选择"], "a": "C"},
+  {"id": 47, "q": "下列关于虚拟局域网的说法不正确的是（）", "o": ["A. 是用户和网络资源的逻辑划分", "B. 虚拟局域网中的工作站可处于不同的局域网中", "C. 虚拟局域网是一种新型的局域网", "D. 虚拟局域网的划分与设备的实际物理位置无关"], "a": "C"},
+  {"id": 48, "q": "按网络的传输介质访问控制方式划分，局域网可分为（）", "o": ["A. 以太网、令牌环网", "B. 以太网、令牌总线网", "C. 令牌环网、令牌总线网", "D. 以太网、令牌环网和令牌总线网"], "a": "D"},
+  {"id": 49, "q": "IP地址: D0 2C 18 0A，该地址属于（）网络。", "o": ["A. A类网络", "B. B类网络", "C. C类网络", "D. D类网络"], "a": "C"},
+  {"id": 50, "q": "对一个C类网段进行子网划分，如果子网掩码是28位，那么每个子网能够容纳的最大的主机数是（）", "o": ["A. 6", "B. 8", "C. 14", "D. 16"], "a": "C"},
+];
+
+const NET_MT = [
+  {"title": "概念分类（1）", "left": [["A", "循环冗余校验码"], ["B", "载波监听多路访问/冲突检测"], ["C", "SMTP"], ["D", "综合业务数据网"], ["E", "反向地址转换协议"], ["F", "DNS"], ["G", "TCP/IP"], ["H", "数据传输速率"]], "right": ["域名系统", "RARP", "BPS", "传输控制协议/网际协议", "CRC", "ISDN", "CSMA/CD", "简单邮件传输协议"], "a": ["F", "E", "H", "G", "A", "D", "B", "C"]},
+  {"title": "概念分类（2）", "left": [["A", "局域网"], ["B", "波特率"], ["C", "循环冗余校验码"], ["D", "地址转换协议"], ["E", "集线器"], ["F", "传输控制协议/网际协议"], ["G", "数字数据网"], ["H", "域名系统"]], "right": ["LAN", "TCP/IP", "ARP", "baud", "DDN", "CRC", "DNS", "HUB"], "a": ["A", "F", "D", "B", "G", "C", "H", "E"]},
+  {"title": "概念分类（3）", "left": [["A", "虚拟局域网"], ["B", "Repeater"], ["C", "PCM"], ["D", "HTTP"], ["E", "DNS"], ["F", "TCP/IP"], ["G", "数据传输速率"], ["H", "高级数据链路控制协议"]], "right": ["超文本传输协议", "HDLC", "传输控制协议/网际协议", "中继器", "脉冲码调制技术", "域名系统", "VLAN", "BPS"], "a": ["D", "H", "F", "B", "C", "E", "A", "G"]},
+  {"title": "概念分类（4）", "left": [["A", "波分多路复用技术"], ["B", "屏蔽双绞线"], ["C", "局域"], ["D", "逻辑链路控制子层"], ["E", "国际电信联盟"], ["F", "互联网协议"], ["G", "统一资源定位器"], ["H", "文件传输协议"]], "right": ["URL", "ITU", "IP", "WDM", "UTP", "FTP", "LLC", "LAN"], "a": ["G", "E", "F", "A", "B", "H", "D", "C"]},
+  {"title": "分类内容（1）", "left": [["A", "数据链路层功能"], ["B", "计算机网络按网络通信方式可分为"], ["C", "OSI/RM模型上三层包括"], ["D", "协议的组成"]], "right": ["点对点式", "会话层", "语义", "表示层", "流量与差错控制", "链路管理", "信息的传输", "广播式", "语法", "应用层", "同步", "异常情况处理"], "a": ["B", "C", "D", "C", "A", "A", "B", "B", "D", "C", "D", "A"]},
+  {"title": "分类内容（2）", "left": [["A", "信号的表示方式"], ["B", "决定局域网特性的主要技术要素"], ["C", "TCP/IP模型的4层协议模型"], ["D", "按信号传送方向和时间的关系，信道的通信方式可以分为"]], "right": ["网络接口层", "网络拓扑", "网络层", "单工", "模拟信号", "传输介质", "介质访问控制方法", "数字信号", "运输层", "半双工", "全双工", "应用层"], "a": ["C", "B", "C", "D", "A", "B", "B", "A", "C", "D", "D", "C"]},
+  {"title": "分类内容（3）", "left": [["A", "计算机网络的硬件部分主要功能"], ["B", "数据链路层功能"], ["C", "OSI/RM模型下四层包括"], ["D", "常用的数据交换方式"]], "right": ["链路管理", "信息的传输", "物理层", "数据处理", "数据链路层", "电路交换方式", "异常情况处理", "存储转发交换", "数据通信", "流量与差错控制", "网络层", "传输层"], "a": ["B", "A", "C", "A", "C", "D", "B", "D", "A", "B", "C", "C"]},
+];
+
+const NET_CALC = [
+  {"id": 1, "stem": "根据给出的信息进行计算，网络地址（网络号）：204.37.4.128，子网掩码：255.255.255.224。", "subs": [{"q":"网络地址类型","opts":["A类地址", "B类地址", "C类地址", "其他类地址"],"ans":"C"}, {"q":"有效主机地址范围","opts":["204.27.4.128-204.37.4.158", "204.27.4.129-204.37.4.159", "204.27.4.128-204.37.4.159", "204.27.4.129-204.37.4.158"],"ans":"D"}]},
+  {"id": 2, "stem": "对一个B类网段进行子网划分，子网掩码是19位。", "subs": [{"q":"每个子网能够容纳的最大的主机数？","opts":["6", "8", "8190", "8192"],"ans":"C"}, {"q":"最多能够划分的可用子网数？","opts":["6", "8", "8190", "8192"],"ans":"A"}]},
+  {"id": 3, "stem": "根据给出的C类地址192.18.8.10，从下列选项中选择对应的网络地址、子网掩码、其所在网络的主机地址范围以及广播地址。", "subs": [{"q":"网络地址","opts":["173.18.8.1-173.18.8.254", "173.18.8.255", "173.18.8.0", "255.255.255.0"],"ans":"C"}, {"q":"子网掩码","opts":["173.18.8.1-173.18.8.254", "173.18.8.255", "173.18.8.0", "255.255.255.0"],"ans":"D"}, {"q":"主机地址范围","opts":["173.18.8.1-173.18.8.254", "173.18.8.255", "173.18.8.0", "255.255.255.0"],"ans":"A"}, {"q":"广播地址","opts":["173.18.8.1-173.18.8.254", "173.18.8.255", "173.18.8.0", "255.255.255.0"],"ans":"B"}]},
+  {"id": 4, "stem": "IPv4地址分为A类、B类、C类、D类和E类共五类。选择对应种类表达的IP地址的范围。", "subs": [{"q":"A类","opts":["224~239", "192~223", "128~191", "0~126"],"ans":"D"}, {"q":"B类","opts":["224~239", "192~223", "128~191", "0~126"],"ans":"C"}, {"q":"C类","opts":["224~239", "192~223", "128~191", "0~126"],"ans":"B"}, {"q":"D类","opts":["224~239", "192~223", "128~191", "0~126"],"ans":"A"}]},
+  {"id": 5, "stem": "选择正确的选项，填入到下面OSI七层模型对应的括号内（第4层、第3层、第2层、第1层）。", "subs": [{"q":"第4层（传输层）","opts":["传输层", "物理层", "网络层", "数据链路层"],"ans":"A"}, {"q":"第3层（网络层）","opts":["传输层", "物理层", "网络层", "数据链路层"],"ans":"C"}, {"q":"第2层（数据链路层）","opts":["传输层", "物理层", "网络层", "数据链路层"],"ans":"D"}, {"q":"第1层（物理层）","opts":["传输层", "物理层", "网络层", "数据链路层"],"ans":"B"}]},
+  {"id": 6, "stem": "选择正确的选项填到对应的位置（提示：先将十六进制数或二进制数转换为十进制数）。", "subs": [{"q":"208.44.24.10 属于","opts":["A类地址", "B类地址", "C类地址", "特殊地址"],"ans":"C"}, {"q":"C6 E6 4A 2B 属于","opts":["A类地址", "B类地址", "C类地址", "特殊地址"],"ans":"C"}, {"q":"127.0.0.1 属于","opts":["A类地址", "B类地址", "C类地址", "特殊地址"],"ans":"D"}, {"q":"00001010 01110000 00111000 00101101 属于","opts":["A类地址", "B类地址", "C类地址", "特殊地址"],"ans":"A"}]},
+  {"id": 7, "stem": "某路由器建立了如下的路由表，此路由器可以直接从接口0和接口1转发分组，也可以通过相邻的路由器R2、R3和R4进行转发，现共收到4个分组，分别判断每个分组到达路由器后的转发端口。", "subs": [{"q":"128.96.39.11 的转发端口","opts":["接口0", "接口1", "R2", "R3"],"ans":"A"}, {"q":"128.96.40.1 的转发端口","opts":["接口0", "接口1", "R2", "R3"],"ans":"C"}, {"q":"128.96.40.126 的转发端口","opts":["接口0", "接口1", "R2", "R3"],"ans":"C"}, {"q":"192.4.153.11 的转发端口","opts":["接口0", "接口1", "R2", "R3"],"ans":"D"}]},
+  {"id": 8, "stem": "判断下图冲突域数量（含网络拓扑图，4个场景）。", "subs": [{"q":"场景(1)的冲突域数量","opts":["1", "2", "3", "4"],"ans":"A"}, {"q":"场景(2)的冲突域数量","opts":["1", "2", "3", "4"],"ans":"B"}, {"q":"场景(3)的冲突域数量","opts":["1", "2", "3", "4"],"ans":"D"}, {"q":"场景(4)的冲突域数量","opts":["1", "2", "3", "4"],"ans":"D"}]},
+  {"id": 9, "stem": "关于HDTV高清视频实时传输的计算。", "subs": [{"q":"如果HDTV高清视频的分辨率为1064×768，每个像素需要24bit，帧传输速率为30帧/秒，实时传输所需最大速率是（bps：比特/秒）","opts":["约5.6 Mbps", "约56 Mbps", "约560 Mbps", "约5.6 Gbps"],"ans":"C"}, {"q":"则在理论上位100MHz带宽，信噪比为30dB的信道上（）实现实时传输HDTV视频。","opts":["可以", "不可以"],"ans":"A"}]},
+];
+</script>
+
 <!-- ========== 主逻辑 ========== -->
 <script>
 // ========== 全局状态 ==========
@@ -4398,6 +4481,7 @@ function switchCourse(c) {
   tabs[0].classList.toggle('active', c === 'ds');
   tabs[1].classList.toggle('active', c === 'os');
   tabs[2].classList.toggle('active', c === 'se');
+  tabs[3].classList.toggle('active', c === 'net');
   switchTab(0);
 }
 
@@ -4437,6 +4521,7 @@ function eh(t) {
 function renderRef(C) {
   if (curCourse === 'ds') renderDS_Ref(C);
   else if (curCourse === 'se') renderSE_Ref(C);
+  else if (curCourse === 'net') renderNET_Ref(C);
   else renderOS_Ref(C);
 }
 
@@ -4562,6 +4647,78 @@ function renderOS_RefType(t, btn) {
   document.getElementById('refBody').innerHTML = h;
 }
 
+// ========== 计算机网络：答案参考 ==========
+function renderNET_Ref(C) {
+  var h = '<div style="text-align:center;color:#0277bd;margin-bottom:8px;font-size:17px;font-weight:600">&#127760; 计算机网络 —— 答案参考</div>';
+  h += '<div style="text-align:center;color:#999;margin-bottom:16px;font-size:13px">单选题 ' + NET_SC.length + ' 题 &middot; 配伍题 ' + NET_MT.length + ' 组 &middot; 计算选择题 ' + NET_CALC.length + ' 题</div>';
+  h += '<div id="refFlt" class="btn-row" style="margin-bottom:16px">';
+  h += '<button class="btn btn-pri" onclick="renderNET_RefType(&apos;sc&apos;,this)">单选题</button>';
+  h += '<button class="btn btn-sec" onclick="renderNET_RefType(&apos;mt&apos;,this)">配伍题</button>';
+  h += '<button class="btn btn-sec" onclick="renderNET_RefType(&apos;calc&apos;,this)">计算选择题</button>';
+  h += '</div><div id="refBody"></div>';
+  C.innerHTML = h;
+  renderNET_RefType('sc');
+}
+
+function renderNET_RefType(t, btn) {
+  var btns = document.querySelectorAll('#refFlt .btn');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = 'btn btn-sec'; }
+  if (btn) btn.className = 'btn btn-pri';
+  var h = '';
+  if (t === 'sc') {
+    h += '<div style="font-weight:600;color:#0277bd;margin-bottom:12px">单选题（共 ' + NET_SC.length + ' 题）</div>';
+    for (var si = 0; si < NET_SC.length; si++) {
+      var q = NET_SC[si];
+      h += '<div class="q-card"><span class="q-num">' + q.id + '</span><span class="q-text">' + eh(q.q) + '</span>';
+      h += '<div class="q-opts">';
+      for (var oi = 0; oi < q.o.length; oi++) {
+        var opt = q.o[oi];
+        var firstChar = opt.charAt(0);
+        var isCorrect = (firstChar === q.a);
+        var cls = isCorrect ? ' correct' : '';
+        h += '<div class="q-opt' + cls + '">' + eh(opt) + '</div>';
+      }
+      h += '</div></div>';
+    }
+  } else if (t === 'mt') {
+    h += '<div style="font-weight:600;color:#8e24aa;margin-bottom:12px">配伍题（共 ' + NET_MT.length + ' 组）</div>';
+    for (var mi = 0; mi < NET_MT.length; mi++) {
+      var m = NET_MT[mi];
+      h += '<div class="q-card"><span class="q-num">' + (mi+1) + '</span><span class="q-text">' + eh(m.title) + '</span>';
+      h += '<div class="mc"><div class="ml">';
+      for (var li = 0; li < m.left.length; li++) {
+        h += '<div class="mi">' + eh(m.left[li][0]) + '. ' + eh(m.left[li][1]) + '</div>';
+      }
+      h += '</div><div class="mr">';
+      for (var ri = 0; ri < m.right.length; ri++) {
+        h += '<div class="mi correct">' + eh(m.a[ri]) + ' ← ' + eh(m.right[ri]) + '</div>';
+      }
+      h += '</div></div></div>';
+    }
+  } else {
+    h += '<div style="font-weight:600;color:#ef6c00;margin-bottom:12px">计算选择题（共 ' + NET_CALC.length + ' 题）</div>';
+    for (var ci = 0; ci < NET_CALC.length; ci++) {
+      var c = NET_CALC[ci];
+      h += '<div class="q-card"><span class="q-num">' + c.id + '</span><span class="q-text">' + eh(c.stem) + '</span>';
+      for (var si2 = 0; si2 < c.subs.length; si2++) {
+        var s = c.subs[si2];
+        h += '<div style="margin-top:8px;padding:8px 12px;background:#fff;border-radius:8px">';
+        h += '<div style="font-weight:600;color:#333;font-size:13px">（' + (si2+1) + '）' + eh(s.q) + '</div>';
+        h += '<div class="q-opts" style="padding-left:0">';
+        var letters = 'ABCDEF';
+        for (var oi2 = 0; oi2 < s.opts.length; oi2++) {
+          var isCorrect = (letters[oi2] === s.ans);
+          var cls2 = isCorrect ? ' correct' : '';
+          h += '<div class="q-opt' + cls2 + '">' + letters[oi2] + '. ' + eh(s.opts[oi2]) + '</div>';
+        }
+        h += '</div></div>';
+      }
+      h += '</div>';
+    }
+  }
+  document.getElementById('refBody').innerHTML = h;
+}
+
 // ========== 软件工程：答案参考 ==========
 function renderSE_Ref(C) {
   var h = '<div style="text-align:center;color:#303f9f;margin-bottom:8px;font-size:17px;font-weight:600">&#128295; 软件工程 —— 答案参考</div>';
@@ -4671,6 +4828,33 @@ function renderStart(C) {
     h += '<div style="text-align:center;margin:14px 0 8px;font-size:13px;color:#999">—— 或 ——</div>';
     h += '<div class="btn-row"><button class="btn btn-pri" onclick="startSE_SUBJ()" style="padding:12px 40px;font-size:15px;background:linear-gradient(135deg,#00897b,#004d40)">&#128209; 主观题专项（背答案）</button></div>';
     h += '<p style="text-align:center;color:#999;margin:8px 0 0;font-size:13px">共 ' + SE_SUBJ.length + ' 道主观题（简答/操作/应用/案例），点击显示参考答案，不自动判分</p>';
+    C.innerHTML = h;
+  } else if (curCourse === 'net') {
+    var totalNET = NET_SC.length;
+    var allNETIds = [];
+    for (var ni0 = 0; ni0 < NET_SC.length; ni0++) { allNETIds.push(String(NET_SC[ni0].id)); }
+    var testedNET = getTested();
+    var coveredNET = 0;
+    for (var nci = 0; nci < allNETIds.length; nci++) {
+      if (testedNET.indexOf(allNETIds[nci]) !== -1) coveredNET++;
+    }
+    var uncoveredNET = totalNET - coveredNET;
+    var wb = getWB();
+    var wKeysNET = Object.keys(wb);
+    var h = '<div class="sg">';
+    h += '<div class="sc"><div class="sn">' + totalNET + '</div><div class="sl">单选题总数</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#2e7d32">' + NET_MT.length + '</div><div class="sl">配伍题组数</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#00897b">' + (function(){var t=0;for(var i=0;i<NET_CALC.length;i++)t+=NET_CALC[i].subs.length;return t;})() + '</div><div class="sl">计算题子题</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#7b1fa2">' + coveredNET + '</div><div class="sl">已覆盖题目</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#f57c00">' + uncoveredNET + '</div><div class="sl">未抽取题目</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#1976d2">' + examRound + '</div><div class="sl">已考轮次</div></div>';
+    h += '</div>';
+    h += '<p style="text-align:center;color:#666;margin:16px 0;font-size:14px">每轮随机抽取 15 道单选题，其中最多 5 道错题（随机选取），答对的错题自动移除</p>';
+    h += '<div class="btn-row"><button class="btn btn-pri" onclick="startNET()" style="padding:14px 48px;font-size:16px;background:linear-gradient(135deg,#29b6f6,#0277bd)">&#9999; 开始考试（单选）</button></div>';
+    h += '<div style="text-align:center;margin:14px 0 8px;font-size:13px;color:#999">—— 或 ——</div>';
+    h += '<div class="btn-row"><button class="btn btn-pri" onclick="startNET_MT()" style="padding:12px 40px;font-size:15px;background:linear-gradient(135deg,#8e24aa,#6a1b9a)">&#128279; 配伍题专项测验</button></div>';
+    h += '<div class="btn-row"><button class="btn btn-pri" onclick="startNET_CALC()" style="padding:12px 40px;font-size:15px;background:linear-gradient(135deg,#ef6c00,#e65100)">&#128290; 计算选择题专项</button></div>';
+    h += '<p style="text-align:center;color:#999;margin:8px 0 0;font-size:13px">配伍题 ' + NET_MT.length + ' 组 · 计算选择题 ' + NET_CALC.length + ' 道（含子网划分、IP地址等）</p>';
     C.innerHTML = h;
   } else {
     var totalOS = OS_SC.length + OS_TF.length;
@@ -5112,6 +5296,427 @@ function submitOS() {
   C.innerHTML = h;
 }
 
+// --- 计算机网络考试（单选题）---
+function getNETQuestion(id) {
+  for (var i = 0; i < NET_SC.length; i++) { if (NET_SC[i].id === id) return NET_SC[i]; }
+  return null;
+}
+
+function startNET() {
+  var all = [];
+  for (var sci = 0; sci < NET_SC.length; sci++) { all.push({id: NET_SC[sci].id, type: 'sc'}); }
+  var wb = getWB();
+  var wk = Object.keys(wb);
+  var wqList = [];
+  for (var wki = 0; wki < wk.length; wki++) {
+    var wid = wk[wki];
+    for (var ai = 0; ai < all.length; ai++) {
+      if (String(all[ai].id) === wid) { wqList.push(all[ai]); break; }
+    }
+  }
+  for (var wsi = wqList.length - 1; wsi > 0; wsi--) {
+    var wsj = Math.floor(Math.random() * (wsi + 1));
+    var wtmp = wqList[wsi]; wqList[wsi] = wqList[wsj]; wqList[wsj] = wtmp;
+  }
+  var maxWQ = Math.min(5, wqList.length);
+  var pool = [];
+  var used = {};
+  for (var wi2 = 0; wi2 < maxWQ; wi2++) { pool.push(wqList[wi2]); used[String(wqList[wi2].id)] = 1; }
+  var rest = [];
+  for (var ar = 0; ar < all.length; ar++) {
+    if (!used[String(all[ar].id)]) rest.push(all[ar]);
+  }
+  for (var sr = rest.length - 1; sr > 0; sr--) {
+    var sj = Math.floor(Math.random() * (sr + 1));
+    var tmp = rest[sr]; rest[sr] = rest[sj]; rest[sj] = tmp;
+  }
+  while (pool.length < 15 && rest.length > 0) { pool.push(rest.shift()); }
+  for (var sp = pool.length - 1; sp > 0; sp--) {
+    var spj = Math.floor(Math.random() * (sp + 1));
+    var tp = pool[sp]; pool[sp] = pool[spj]; pool[spj] = tp;
+  }
+  examQs = pool.slice(0, 15);
+  examIdx = 0;
+  examAns = {};
+  examDone = false;
+  examMode = 'normal';
+  qAnswered = {}; qCorrect = {}; correctCount = 0;
+  examRound++;
+  localStorage.setItem(curCourse + '_round', examRound);
+  renderNET_Q();
+}
+
+function renderNET_Q() {
+  var C = document.getElementById('content');
+  if (examIdx >= examQs.length) { submitNET(); return; }
+  var eq = examQs[examIdx];
+  var q = getNETQuestion(eq.id);
+  if (!q) { examIdx++; renderNET_Q(); return; }
+  var total = examQs.length;
+  var answered = Object.keys(qAnswered).length;
+  var isAnswered = !!qAnswered[q.id];
+  var h = '<div class="exam-hd"><span>第 ' + examRound + ' 轮 &middot; 第 ' + (examIdx+1) + ' 题 / 共 ' + total + ' 题 &middot; 已答对 ' + correctCount + ' 题</span>';
+  h += '<div class="exam-pg"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>已作答 ' + answered + '/' + total + '</span></div>';
+  h += '<div class="exam-pg-bar"><div class="exam-pg-fill" style="width:' + Math.round(answered/total*100) + '%"></div></div></div>';
+  h += '<button class="btn btn-sec" onclick="switchTab(1)">退出考试</button></div>';
+  h += '<div class="exam-q"><div class="exam-q-title">[单选题] ' + eh(q.q) + '</div>';
+  h += '<div class="exam-opts">';
+  for (var oi = 0; oi < q.o.length; oi++) {
+    var opt = q.o[oi];
+    var L = opt.charAt(0);
+    var sel = (examAns[q.id] === L);
+    var cls = 'exam-opt';
+    if (isAnswered) {
+      if (L === q.a) cls += ' correct';
+      else if (sel && L !== q.a) cls += ' wrong';
+    } else if (sel) {
+      cls += ' selected';
+    }
+    var clickAttr = isAnswered ? ' style="cursor:default"' : (' data-qid="' + q.id + '" data-val="' + L + '" onclick="netSel(this)"');
+    h += '<div class="' + cls + '"' + clickAttr + '><span class="ol">' + L + '</span><span>' + eh(opt.substring(2)) + '</span></div>';
+  }
+  h += '</div>';
+  if (isAnswered) {
+    var isCorrect = qCorrect[q.id];
+    var bg = isCorrect ? '#e8f5e9' : '#ffebee';
+    var fg = isCorrect ? '#2e7d32' : '#c62828';
+    var msg = isCorrect ? '&#9989; 回答正确！' : '&#10060; 回答错误！';
+    h += '<div style="margin-top:16px;padding:12px 16px;border-radius:8px;background:' + bg + ';color:' + fg + ';font-weight:600;font-size:14px">' + msg;
+    if (!isCorrect) {
+      h += ' 正确答案：' + q.a + '. ' + eh(findNETOptText(q, q.a));
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<div class="btn-row">';
+  if (examIdx > 0) h += '<button class="btn btn-sec" onclick="netPrev()">&#8592; 上一题</button>';
+  if (examIdx === total - 1) {
+    if (isAnswered) h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#29b6f6,#0277bd)" onclick="submitNET()">&#9989; 查看成绩</button>';
+    else h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#29b6f6,#0277bd)" disabled>请先作答</button>';
+  } else {
+    h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#29b6f6,#0277bd)" onclick="netNext()">下一题 &#8594;</button>';
+  }
+  h += '</div>';
+  C.innerHTML = h;
+}
+
+function findNETOptText(q, letter) {
+  for (var i = 0; i < q.o.length; i++) {
+    if (q.o[i].charAt(0) === letter) return q.o[i].substring(2);
+  }
+  return '';
+}
+
+function netSel(el) {
+  var id = el.getAttribute('data-qid');
+  if (qAnswered[id]) return;
+  var L = el.getAttribute('data-val');
+  examAns[id] = L;
+  qAnswered[id] = true;
+  var eq = examQs[examIdx];
+  var q = getNETQuestion(eq.id);
+  var isCorrect = (L === q.a);
+  qCorrect[id] = isCorrect;
+  if (isCorrect) {
+    correctCount++;
+    var wb = getWB();
+    if (wb[id]) { delete wb[id]; saveWB(wb); }
+  } else {
+    var wb = getWB();
+    if (!wb[id]) wb[id] = {count:0, type: 'sc'};
+    wb[id].count++;
+    saveWB(wb);
+  }
+  renderNET_Q();
+}
+function netNext() { if (examIdx < examQs.length - 1) { examIdx++; renderNET_Q(); } }
+function netPrev() { if (examIdx > 0) { examIdx--; renderNET_Q(); } }
+
+function submitNET() {
+  examDone = true;
+  var wb = getWB();
+  for (var qi = 0; qi < examQs.length; qi++) {
+    var eq = examQs[qi];
+    var sid = String(eq.id);
+    if (!qAnswered[sid]) {
+      if (!wb[sid]) wb[sid] = {count:0, type: 'sc'};
+      wb[sid].count++;
+    }
+  }
+  saveWB(wb);
+  var ids = [];
+  for (var qi2 = 0; qi2 < examQs.length; qi2++) { ids.push(examQs[qi2].id); }
+  addTested(ids);
+  var cor = correctCount;
+  var score = Math.round(cor / examQs.length * 100);
+  var C = document.getElementById('content');
+  var h = '<div class="res-card"><div style="font-size:18px;color:#555">第 ' + examRound + ' 轮成绩</div>';
+  var scoreColor = (score >= 80) ? '#2e7d32' : '#e65100';
+  h += '<div class="res-score" style="color:' + scoreColor + '">' + score + '分</div>';
+  h += '<div style="color:#555;font-size:15px">答对 ' + cor + ' 题 / 共 ' + examQs.length + ' 题</div>';
+  if (cor === examQs.length) h += '<div style="color:#2e7d32;margin-top:10px;font-size:15px">&#127881; 满分！太棒了！</div>';
+  h += '<div class="btn-row"><button class="btn btn-pri" style="background:linear-gradient(135deg,#29b6f6,#0277bd);margin-right:10px" onclick="startNET()">&#8635; 再来一轮</button>';
+  h += '<button class="btn btn-sec" onclick="switchTab(2)">&#128214;&#9961; 查看错题本</button></div></div>';
+  C.innerHTML = h;
+}
+
+// --- 计算机网络配伍题考试 ---
+function startNET_MT() {
+  var mtList = [];
+  var letters = 'ABCDEFGHIJKLMNOP';
+  for (var gi = 0; gi < NET_MT.length; gi++) {
+    var m = NET_MT[gi];
+    // 左边概念作为选项，右边内容作为题干，答案是对应的左边编号
+    var leftOpts = [];
+    for (var k = 0; k < m.left.length; k++) {
+      leftOpts.push(m.left[k][0] + '. ' + m.left[k][1]);
+    }
+    for (var ri = 0; ri < m.right.length; ri++) {
+      var ansId = m.a[ri];  // 右边第 ri 项对应的左边编号
+      var leftIdx = -1;
+      for (var k2 = 0; k2 < m.left.length; k2++) {
+        if (m.left[k2][0] === ansId) { leftIdx = k2; break; }
+      }
+      mtList.push({
+        mtId: 'netmt_' + gi + '_' + ri,
+        groupId: gi,
+        groupLabel: m.title,
+        leftText: m.right[ri],
+        rightOptions: leftOpts,
+        answer: letters[leftIdx]
+      });
+    }
+  }
+  for (var si = mtList.length - 1; si > 0; si--) {
+    var sj = Math.floor(Math.random() * (si + 1));
+    var tmp = mtList[si]; mtList[si] = mtList[sj]; mtList[sj] = tmp;
+  }
+  examQs = mtList.slice(0, Math.min(20, mtList.length));
+  examIdx = 0;
+  examAns = {};
+  examDone = false;
+  examMode = 'netmt';
+  qAnswered = {}; qCorrect = {}; correctCount = 0;
+  renderNET_MT_Q();
+}
+
+function renderNET_MT_Q() {
+  var C = document.getElementById('content');
+  if (examIdx >= examQs.length) { submitNET_MT(); return; }
+  var q = examQs[examIdx];
+  var total = examQs.length;
+  var answered = Object.keys(qAnswered).length;
+  var isAnswered = !!qAnswered[q.mtId];
+  var letters = 'ABCDEFGHIJKLMNOP';
+  var h = '<div class="exam-hd"><span>配伍题测验 &middot; 第 ' + (examIdx+1) + ' 题 / 共 ' + total + ' 题 &middot; 已答对 ' + correctCount + ' 题</span>';
+  h += '<div class="exam-pg"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>已作答 ' + answered + '/' + total + '</span></div>';
+  h += '<div class="exam-pg-bar"><div class="exam-pg-fill" style="width:' + Math.round(answered/total*100) + '%"></div></div></div>';
+  h += '<button class="btn btn-sec" onclick="switchTab(1)">退出考试</button></div>';
+  h += '<div class="exam-q"><div style="margin-bottom:14px"><span style="background:#e1bee7;color:#4a148c;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:600">' + eh(q.groupLabel) + '</span></div>';
+  h += '<div style="font-size:15px;color:#333;margin-bottom:18px;line-height:1.7">下列哪个与 \u201c' + eh(q.leftText) + '\u201d 相匹配？</div>';
+  h += '<div class="exam-opts">';
+  for (var oi = 0; oi < q.rightOptions.length; oi++) {
+    var L = letters[oi];
+    var sel = (examAns[q.mtId] === L);
+    var cls = 'exam-opt';
+    if (isAnswered) {
+      if (L === q.answer) cls += ' correct';
+      else if (sel) cls += ' wrong';
+    } else if (sel) {
+      cls += ' selected';
+    }
+    var clickAttr = isAnswered ? ' style="cursor:default"' : (' data-qid="' + q.mtId + '" data-val="' + L + '" onclick="netMtSel(this)"');
+    h += '<div class="' + cls + '"' + clickAttr + '><span class="ol">' + L + '</span><span>' + eh(q.rightOptions[oi]) + '</span></div>';
+  }
+  h += '</div>';
+  if (isAnswered) {
+    var isCorr = qCorrect[q.mtId];
+    var bg = isCorr ? '#e8f5e9' : '#ffebee';
+    var fg = isCorr ? '#2e7d32' : '#c62828';
+    var msg = isCorr ? '&#9989; 回答正确！' : '&#10060; 回答错误！';
+    h += '<div style="margin-top:16px;padding:12px 16px;border-radius:8px;background:' + bg + ';color:' + fg + ';font-weight:600;font-size:14px">' + msg;
+    if (!isCorr) {
+      var ansIdx = q.answer.charCodeAt(0) - 65;
+      h += ' 正确答案：' + q.answer + '. ' + eh(q.rightOptions[ansIdx] || '');
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<div class="btn-row">';
+  if (examIdx > 0) h += '<button class="btn btn-sec" onclick="netMtPrev()">&#8592; 上一题</button>';
+  if (examIdx === total - 1) {
+    if (isAnswered) h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#8e24aa,#6a1b9a)" onclick="submitNET_MT()">&#9989; 查看成绩</button>';
+    else h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#8e24aa,#6a1b9a)" disabled>请先作答</button>';
+  } else {
+    h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#8e24aa,#6a1b9a)" onclick="netMtNext()">下一题 &#8594;</button>';
+  }
+  h += '</div>';
+  C.innerHTML = h;
+}
+
+function netMtSel(el) {
+  var id = el.getAttribute('data-qid');
+  if (qAnswered[id]) return;
+  var L = el.getAttribute('data-val');
+  examAns[id] = L;
+  qAnswered[id] = true;
+  var q = examQs[examIdx];
+  var isCorrect = (L === q.answer);
+  qCorrect[id] = isCorrect;
+  if (isCorrect) {
+    correctCount++;
+    var wb = getWB();
+    if (wb[id]) { delete wb[id]; saveWB(wb); }
+  } else {
+    var wb = getWB();
+    if (!wb[id]) wb[id] = {count:0, type: 'mt'};
+    wb[id].count++;
+    saveWB(wb);
+  }
+  renderNET_MT_Q();
+}
+function netMtNext() { if (examIdx < examQs.length - 1) { examIdx++; renderNET_MT_Q(); } }
+function netMtPrev() { if (examIdx > 0) { examIdx--; renderNET_MT_Q(); } }
+
+function submitNET_MT() {
+  examDone = true;
+  examMode = 'normal';
+  var cor = correctCount;
+  var score = Math.round(cor / examQs.length * 100);
+  var C = document.getElementById('content');
+  var h = '<div class="res-card"><div style="font-size:18px;color:#555">配伍题测验成绩</div>';
+  var scoreColor = (score >= 80) ? '#2e7d32' : '#e65100';
+  h += '<div class="res-score" style="color:' + scoreColor + '">' + score + '分</div>';
+  h += '<div style="color:#555;font-size:15px">答对 ' + cor + ' 题 / 共 ' + examQs.length + ' 题</div>';
+  h += '<div class="btn-row"><button class="btn btn-pri" style="background:linear-gradient(135deg,#8e24aa,#6a1b9a);margin-right:10px" onclick="startNET_MT()">&#8635; 再来一轮</button>';
+  h += '<button class="btn btn-sec" onclick="switchTab(2)">&#128214;&#9961; 查看错题本</button></div></div>';
+  C.innerHTML = h;
+}
+
+// --- 计算机网络计算选择题 ---
+function startNET_CALC() {
+  // 把所有子题展开成独立题目
+  var calcList = [];
+  var letters = 'ABCDEF';
+  for (var ci = 0; ci < NET_CALC.length; ci++) {
+    var c = NET_CALC[ci];
+    for (var si = 0; si < c.subs.length; si++) {
+      var s = c.subs[si];
+      calcList.push({
+        cid: 'netcalc_' + c.id + '_' + si,
+        stem: c.stem,
+        subQ: s.q,
+        opts: s.opts,
+        answer: s.ans
+      });
+    }
+  }
+  for (var i = calcList.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = calcList[i]; calcList[i] = calcList[j]; calcList[j] = tmp;
+  }
+  examQs = calcList.slice(0, Math.min(15, calcList.length));
+  examIdx = 0;
+  examAns = {};
+  examDone = false;
+  examMode = 'netcalc';
+  qAnswered = {}; qCorrect = {}; correctCount = 0;
+  renderNET_CALC_Q();
+}
+
+function renderNET_CALC_Q() {
+  var C = document.getElementById('content');
+  if (examIdx >= examQs.length) { submitNET_CALC(); return; }
+  var q = examQs[examIdx];
+  var total = examQs.length;
+  var answered = Object.keys(qAnswered).length;
+  var isAnswered = !!qAnswered[q.cid];
+  var letters = 'ABCDEF';
+  var h = '<div class="exam-hd"><span>计算选择题 &middot; 第 ' + (examIdx+1) + ' 题 / 共 ' + total + ' 题 &middot; 已答对 ' + correctCount + ' 题</span>';
+  h += '<div class="exam-pg"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>已作答 ' + answered + '/' + total + '</span></div>';
+  h += '<div class="exam-pg-bar"><div class="exam-pg-fill" style="width:' + Math.round(answered/total*100) + '%"></div></div></div>';
+  h += '<button class="btn btn-sec" onclick="switchTab(1)">退出考试</button></div>';
+  h += '<div class="exam-q"><div style="margin-bottom:10px;padding:10px 14px;background:#fff3e0;border-radius:8px;color:#e65100;font-size:13px">' + eh(q.stem) + '</div>';
+  h += '<div style="font-size:15px;color:#333;margin-bottom:16px;line-height:1.7;font-weight:600">' + eh(q.subQ) + '</div>';
+  h += '<div class="exam-opts">';
+  for (var oi = 0; oi < q.opts.length; oi++) {
+    var L = letters[oi];
+    var sel = (examAns[q.cid] === L);
+    var cls = 'exam-opt';
+    if (isAnswered) {
+      if (L === q.answer) cls += ' correct';
+      else if (sel) cls += ' wrong';
+    } else if (sel) {
+      cls += ' selected';
+    }
+    var clickAttr = isAnswered ? ' style="cursor:default"' : (' data-qid="' + q.cid + '" data-val="' + L + '" onclick="netCalcSel(this)"');
+    h += '<div class="' + cls + '"' + clickAttr + '><span class="ol">' + L + '</span><span>' + eh(q.opts[oi]) + '</span></div>';
+  }
+  h += '</div>';
+  if (isAnswered) {
+    var isCorr = qCorrect[q.cid];
+    var bg = isCorr ? '#e8f5e9' : '#ffebee';
+    var fg = isCorr ? '#2e7d32' : '#c62828';
+    var msg = isCorr ? '&#9989; 回答正确！' : '&#10060; 回答错误！';
+    h += '<div style="margin-top:16px;padding:12px 16px;border-radius:8px;background:' + bg + ';color:' + fg + ';font-weight:600;font-size:14px">' + msg;
+    if (!isCorr) {
+      var ansIdx = q.answer.charCodeAt(0) - 65;
+      h += ' 正确答案：' + q.answer + '. ' + eh(q.opts[ansIdx] || '');
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<div class="btn-row">';
+  if (examIdx > 0) h += '<button class="btn btn-sec" onclick="netCalcPrev()">&#8592; 上一题</button>';
+  if (examIdx === total - 1) {
+    if (isAnswered) h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#ef6c00,#e65100)" onclick="submitNET_CALC()">&#9989; 查看成绩</button>';
+    else h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#ef6c00,#e65100)" disabled>请先作答</button>';
+  } else {
+    h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#ef6c00,#e65100)" onclick="netCalcNext()">下一题 &#8594;</button>';
+  }
+  h += '</div>';
+  C.innerHTML = h;
+}
+
+function netCalcSel(el) {
+  var id = el.getAttribute('data-qid');
+  if (qAnswered[id]) return;
+  var L = el.getAttribute('data-val');
+  examAns[id] = L;
+  qAnswered[id] = true;
+  var q = examQs[examIdx];
+  var isCorrect = (L === q.answer);
+  qCorrect[id] = isCorrect;
+  if (isCorrect) {
+    correctCount++;
+    var wb = getWB();
+    if (wb[id]) { delete wb[id]; saveWB(wb); }
+  } else {
+    var wb = getWB();
+    if (!wb[id]) wb[id] = {count:0, type: 'calc'};
+    wb[id].count++;
+    saveWB(wb);
+  }
+  renderNET_CALC_Q();
+}
+function netCalcNext() { if (examIdx < examQs.length - 1) { examIdx++; renderNET_CALC_Q(); } }
+function netCalcPrev() { if (examIdx > 0) { examIdx--; renderNET_CALC_Q(); } }
+
+function submitNET_CALC() {
+  examDone = true;
+  examMode = 'normal';
+  var cor = correctCount;
+  var score = Math.round(cor / examQs.length * 100);
+  var C = document.getElementById('content');
+  var h = '<div class="res-card"><div style="font-size:18px;color:#555">计算选择题成绩</div>';
+  var scoreColor = (score >= 80) ? '#2e7d32' : '#e65100';
+  h += '<div class="res-score" style="color:' + scoreColor + '">' + score + '分</div>';
+  h += '<div style="color:#555;font-size:15px">答对 ' + cor + ' 题 / 共 ' + examQs.length + ' 题</div>';
+  h += '<div class="btn-row"><button class="btn btn-pri" style="background:linear-gradient(135deg,#ef6c00,#e65100);margin-right:10px" onclick="startNET_CALC()">&#8635; 再来一轮</button>';
+  h += '<button class="btn btn-sec" onclick="switchTab(2)">&#128214;&#9961; 查看错题本</button></div></div>';
+  C.innerHTML = h;
+}
+
 // --- 软件工程考试（单选题）---
 function getSEQuestion(id) {
   for (var i = 0; i < SE_SC.length; i++) { if (SE_SC[i].id === id) return SE_SC[i]; }
@@ -5496,7 +6101,7 @@ function submitOS_MT() {
 function renderWB(C) {
   var wb = getWB();
   var keys = Object.keys(wb);
-  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : '操作系统');
+  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : '操作系统'));
   var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">';
   h += '<h3 style="color:#e65100;font-size:17px">&#128214;&#9961; ' + courseName + ' —— 错题本</h3>';
   h += '<button class="btn" style="background:#ef5350;color:#fff" onclick="clearWB()">&#128465;&#65039; 清空错题本</button>';
@@ -5524,6 +6129,21 @@ function renderWB(C) {
         if (String(SE_SC[sei].id) === id) { seq = SE_SC[sei]; break; }
       }
       if (seq) shortText = id + ' ' + seq.q.substring(0, 70) + '...';
+    } else if (curCourse === 'net') {
+      var nq = null;
+      for (var nwi = 0; nwi < NET_SC.length; nwi++) {
+        if (String(NET_SC[nwi].id) === id) { nq = NET_SC[nwi]; break; }
+      }
+      if (nq) { shortText = id + ' ' + nq.q.substring(0, 70) + '...'; }
+      else if (id.indexOf('netmt_') === 0) {
+        var nmp = id.split('_');
+        var nmg = parseInt(nmp[1]); var nmi = parseInt(nmp[2]);
+        if (NET_MT[nmg] && NET_MT[nmg].right[nmi]) shortText = id + ' [配伍] ' + NET_MT[nmg].right[nmi];
+      } else if (id.indexOf('netcalc_') === 0) {
+        var ncp = id.split('_');
+        var ncg = parseInt(ncp[1]); var nci = parseInt(ncp[2]);
+        if (NET_CALC[ncg-1]) shortText = id + ' [计算] ' + NET_CALC[ncg-1].subs[nci].q;
+      }
     } else {
       var oq = null;
       if (id.indexOf('mt_') === 0) {
@@ -5554,7 +6174,7 @@ function clearWB() { if (confirm('确定清空错题本？')) { localStorage.rem
 function renderAna(C) {
   var wb = getWB();
   var keys = Object.keys(wb);
-  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : '操作系统');
+  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : '操作系统'));
   var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">';
   h += '<h3 style="color:#1565c0;font-size:17px">&#128161; ' + courseName + ' —— 错题解析</h3>';
   h += '<span style="font-size:13px;color:#999">共 ' + keys.length + ' 道错题</span>';
@@ -5599,6 +6219,50 @@ function renderAna(C) {
           if (seq.o[sri].charAt(0) === seq.a) { seRightText = seq.o[sri]; break; }
         }
         h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + eh(seRightText) + '</div>';
+      }
+    } else if (curCourse === 'net') {
+      var nq = null;
+      for (var nwi = 0; nwi < NET_SC.length; nwi++) {
+        if (String(NET_SC[nwi].id) === id) { nq = NET_SC[nwi]; break; }
+      }
+      if (nq) {
+        h += '<div style="font-weight:600;margin-bottom:10px;font-size:14px;color:#333"><span style="background:#e1f5fe;color:#0277bd;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px">单选题</span>' + eh(nq.q) + '</div>';
+        h += '<div class="q-opts" style="margin-top:8px">';
+        for (var noi = 0; noi < nq.o.length; noi++) {
+          var nopt = nq.o[noi];
+          var nfc = nopt.charAt(0);
+          var nIsCorrect = (nfc === nq.a);
+          var ncls = nIsCorrect ? ' correct' : '';
+          h += '<div class="q-opt' + ncls + '">' + eh(nopt) + '</div>';
+        }
+        h += '</div>';
+        var netRightText = '';
+        for (var nri = 0; nri < nq.o.length; nri++) {
+          if (nq.o[nri].charAt(0) === nq.a) { netRightText = nq.o[nri]; break; }
+        }
+        h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + eh(netRightText) + '</div>';
+      } else if (id.indexOf('netmt_') === 0) {
+        var nmp = id.split('_');
+        var nmg = parseInt(nmp[1]); var nmi = parseInt(nmp[2]);
+        if (NET_MT[nmg] && NET_MT[nmg].right[nmi]) {
+          var nm = NET_MT[nmg];
+          var nmAnsId = nm.a[nmi];
+          var nmAnsText = '';
+          for (var nk = 0; nk < nm.left.length; nk++) {
+            if (nm.left[nk][0] === nmAnsId) { nmAnsText = nm.left[nk][0] + '. ' + nm.left[nk][1]; break; }
+          }
+          h += '<div style="font-weight:600;margin-bottom:10px;font-size:14px;color:#333"><span style="background:#f3e5f5;color:#7b1fa2;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px">配伍题</span>' + eh(nm.title) + '：' + eh(nm.right[nmi]) + ' → ?</div>';
+          h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + eh(nmAnsText) + '</div>';
+        }
+      } else if (id.indexOf('netcalc_') === 0) {
+        var ncp = id.split('_');
+        var ncg = parseInt(ncp[1]); var nci = parseInt(ncp[2]);
+        if (NET_CALC[ncg-1]) {
+          var nc = NET_CALC[ncg-1];
+          var nsub = nc.subs[nci];
+          h += '<div style="font-weight:600;margin-bottom:10px;font-size:14px;color:#333"><span style="background:#fff3e0;color:#e65100;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px">计算题</span>' + eh(nsub.q) + '</div>';
+          h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + eh(nsub.ans) + '. ' + eh(nsub.opts[nsub.ans.charCodeAt(0)-65] || '') + '</div>';
+        }
       }
     } else {
       var oq = null;
@@ -5757,7 +6421,7 @@ function initRepoSync(token) {
 }
 
 // Real keys used by the exam system: ds_wk, os_wk, ds_tested, os_tested, ds_round, os_round
-var SYNC_KEYS = ['ds_wk', 'os_wk', 'se_wk', 'ds_tested', 'os_tested', 'se_tested', 'ds_round', 'os_round', 'se_round'];
+var SYNC_KEYS = ['ds_wk', 'os_wk', 'se_wk', 'net_wk', 'ds_tested', 'os_tested', 'se_tested', 'net_tested', 'ds_round', 'os_round', 'se_round', 'net_round'];
 
 function gatherLocalData() {
   var exp = {};
