@@ -9,6 +9,12 @@
 body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(135deg,#e3f2fd,#bbdefb);min-height:100vh;padding:16px;font-size:15px;color:#333}
 .wrap{max-width:1100px;margin:0 auto}
 
+/* 分组切换 */
+.group-tabs{display:flex;gap:8px;margin-bottom:10px}
+.group-tab{flex:1;padding:12px 10px;text-align:center;cursor:pointer;font-size:15px;font-weight:600;color:#555;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:all 0.3s;border:2px solid transparent;user-select:none}
+.group-tab:hover{color:#1565c0}
+.group-tab.active{color:#1565c0;border-color:#1565c0;background:#e3f2fd}
+
 /* 课程切换 */
 .course-tabs{display:flex;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 2px 8px rgba(0,0,0,0.08);overflow:hidden}
 .course-tab{flex:1;padding:18px 10px;text-align:center;cursor:pointer;font-size:17px;font-weight:600;color:#555;transition:all 0.3s;border-bottom:4px solid transparent;user-select:none}
@@ -102,24 +108,14 @@ body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradi
 <body>
 <div class="wrap">
 
-  <!-- 课程切换 -->
-  <div class="course-tabs">
-    <div class="course-tab active" onclick="switchCourse('ds')">
-      <span class="icon">&#128214;</span>数据结构（本）
-    </div>
-    <div class="course-tab" onclick="switchCourse('os')">
-      <span class="icon">&#128187;</span>操作系统
-    </div>
-    <div class="course-tab" onclick="switchCourse('se')">
-      <span class="icon">&#128295;</span>软件工程
-    </div>
-    <div class="course-tab" onclick="switchCourse('net')">
-      <span class="icon">&#127760;</span>计算机网络
-    </div>
-    <div class="course-tab" onclick="switchCourse('db')">
-      <span class="icon">&#128190;</span>数据库应用技术
-    </div>
+  <!-- 分组切换 -->
+  <div class="group-tabs" id="groupTabs">
+    <div class="group-tab active" onclick="switchGroup('core')">&#127891; 核心基础</div>
+    <div class="group-tab" onclick="switchGroup('app')">&#128640; 技术应用</div>
   </div>
+
+  <!-- 课程切换 -->
+  <div class="course-tabs" id="courseTabs"></div>
 
   <!-- GitHub Repo 云同步 -->
   <div class="gist-bar" id="gistBar">
@@ -4688,6 +4684,157 @@ const DB_TF = [
 ];
 </script>
 
+
+<!-- ========== 计算机组成原理数据 ========== -->
+<script>
+// ========== 计算机组成原理数据 ==========
+const CP_SC = [
+  {"id": 1, "q": "某机字长 24 位，采用原码定点小数表示，符号位 1 位，数值位 23 位，则可表示的最小 负小数为。", "o": ["A. −1", "B. −(1−2⁻²⁴)", "C. −(1−2⁻²³)", "D. −2⁻²³"], "a": "C"},
+  {"id": 2, "q": "某存储器由 4 片 64K×16 位芯片组成，采用位扩展方式，则该存储体总容量为。", "o": ["A. 64K×16 位", "B. 64K×32 位", "C. 64K×64 位", "D. 256K×16 位"], "a": "C"},
+  {"id": 3, "q": "节拍发生器的作用是。", "o": ["A. 产生统一时钟信号驱动整个 CPU", "B. 为每条指令生成唯一的指令周期信号", "C. 产生节拍电位和节拍脉冲，划分指令执行的微操作时间阶段", "D. 根据指令操作码输出对应控制信号"], "a": "C"},
+  {"id": 4, "q": "微指令执行过程中，若遇到“判别测试”字段为真，则微地址将。", "o": ["A. 保持不变，重复执行当前微指令", "B. 从下一条微指令地址字段获取新地址", "C. 根据测试结果对下一条微指令地址字段中的某一位或几位进行修改，然后按修改后的地  址取下一条微指令", "D. 自动加 1，顺序执行下条微指令"], "a": "C"},
+  {"id": 5, "q": "总线采用不同类型的传输信号复用管脚的主要目的是。", "o": ["A. 提高总线传输速率", "B. 降低总线引脚数量和成本", "C. 增强总线抗干扰能力", "D. 支持更多设备挂接"], "a": "B"},
+  {"id": 6, "q": "浮点数 IEEE 754 单精度格式中，阶码字段占 8 位，采用偏置常数 127，则阶码真值范围 为。", "o": ["A. −127 ∼ +127", "B. −126 ∼ +127", "C. −126 ∼ +128", "D. −127 ∼ +128"], "a": "B"},
+  {"id": 7, "q": "运算器的主要功能是进行。", "o": ["A. 逻辑运算", "B. 算术运算", "C. 逻辑运算和算术运算", "D. 只作加法"], "a": "C"},
+  {"id": 8, "q": "某存储器堆栈执行出栈（退栈）指令 pop 时完成如下操作：pop A： （SP）+1 → SP，M［sp］→ A，SP 始终指向。 可知该堆栈为：", "o": ["A. 向下生长的堆栈，SP 总是指向无内容的栈顶", "B. 向上生长的堆栈，SP 总是指向无内容的栈顶", "C. 向下生长的堆栈，SP 总是指向有内容的栈顶", "D. 向上生长的堆栈，SP 总是指向有内容的栈顶"], "a": "A"},
+  {"id": 9, "q": "以下哪种技术不能有效缓解数据相关带来的流水线停顿。", "o": ["A. “后推法”，也即在遇到数据相关时暂停后继指令的执行", "B. 在后一条指令之前插入气泡", "C. 定向技术（旁路技术），在运算器中设置若干运算结果缓冲寄存器", "D. 增加流水线级数"], "a": "D"},
+  {"id": 10, "q": "下列各项中，属于非易失性存储器的是。", "o": ["A. SDRAM", "B. DDR4", "C. NAND Flash", "D. 寄存器组"], "a": "C"},
+  {"id": 11, "q": "计算机系统层次结构中，操作系统层的主要功能不包括。", "o": ["A. 将高级语言编写的程序转换为机器语言指令", "B. 管理内存分配与回收", "C. 调度 CPU 时间片", "D. 控制 I/O 设备访问"], "a": "A"},
+  {"id": 12, "q": "下列各项中，不是影响 Cache 命中率的因素的是。", "o": ["A. Cache 容量", "B. 块替换算法", "C. 主存带宽", "D. 程序局部性强弱"], "a": "C"},
+  {"id": 13, "q": "程序查询方式下，CPU 与 I/O 设备的工作关系属于。", "o": ["A. 异步并行", "B. 同步轮询", "C. 中断驱动", "D. DMA 协作"], "a": "B"},
+  {"id": 14, "q": "段式虚拟存储器的划分依据是程序的。", "o": ["A. 物理存储连续性", "B. 逻辑结构（如函数、数组模块）", "C. 访问频率高低", "D. 数据总线宽度"], "a": "B"},
+  {"id": 15, "q": "固态盘相比传统机械硬盘的显著优势是。", "o": ["A. 单位容量成本更低", "B. 抗震动和抗冲击能力强", "C. 单盘最大存储容量更大", "D. 数据擦写次数无限制"], "a": "B"},
+  {"id": 16, "q": "已知某显示器的显示分辨率为 1024×1024，某图像可支持 256 种颜色，则该显示系统的 刷新存储器的容量至少是。", "o": ["A. 8MB", "B. 256MB", "C. 1Mb", "D. 1MB"], "a": "D"},
+  {"id": 17, "q": "某存储器由 16 个模块组成，每个模块容量为 64K×8 位，则总容量为KB。", "o": ["A. 1024", "B. 2048", "C. 4096", "D. 8192"], "a": "A"},
+  {"id": 18, "q": "已知 某 定 点 整 数 采 用 8 位二进 制 数 表 示 ，含一 位 符 号 位 。 若 机 器 码 x 的补码 为 10110010，则其代表的十进制数是。", "o": ["A. -78", "B. 78", "C. 26", "D. -26"], "a": "A"},
+  {"id": 19, "q": "二进制数(101001.101)₂ 转换为十进制数等于。", "o": ["A. (41.625)₁₀", "B. (35.5)₁₀", "C. (29.75)₁₀", "D. ("], "a": "A"},
+  {"id": 20, "q": "若程序指令数减少 20%，CPI 从 1.0 增至 1.5，则执行时间变为原来的倍。", "o": ["A. 1.2", "B. 1.25", "C. 1.5", "D. "], "a": "A"},
+  {"id": 21, "q": "某机字长 16 位，采用补码定点小数表示，符号位 1 位，数值位 15 位，则可表示的最小 负小数为。", "o": ["A. −(1−2⁻¹⁵)", "B. −1", "C. −(1−2⁻¹⁶)", "D. −2⁻¹⁵"], "a": "B"},
+  {"id": 22, "q": "某系统地址总线宽度为 20 位，数据总线宽度为 16 位，按字节编址，则其最大可寻址内 存空间为。", "o": ["A. 1MB", "B. 2MB", "C. 4MB", "D. 16MB"], "a": "A"},
+  {"id": 23, "q": "下列寄存器中，不属于 CPU 控制器部件的是。", "o": ["A. 程序计数器 PC", "B. 指令寄存器 IR", "C. 地址寄存器 AR", "D. 通用寄存器"], "a": "D"},
+  {"id": 24, "q": "下列关于微程序控制器中“微周期”的描述，正确的是。", "o": ["A. 等于 CPU 主频的倒数", "B. 指执行一条微指令所需的时间，通常包含若干个时钟周期", "C. 等同于机器指令的执行周期", "D. 由微指令中操作控制字段的位数决定"], "a": "B"},
+  {"id": 25, "q": "当多个总线主设备同时申请总线使用权时，集中式仲裁器依据决定响应顺序。", "o": ["A. 设备物理连接位置", "B. 设备中断类型优先级", "C. 预设固定优先级或动态轮询策略", "D. CPU 当前执行指令类型"], "a": "C"},
+  {"id": 26, "q": "浮点数的数值精度主要取决于。", "o": ["A. 阶码的位数", "B. 尾数的位数", "C. 阶码的编码方式", "D. 尾数的编码方式"], "a": "B"},
+  {"id": 27, "q": "若要提高运算器的运算速度，通常可以采用的方法不包括。", "o": ["A. 改进全加器的组织结构", "B. 把串行进位改为并行进位（先行进位）", "C. 用软件取代硬件进行计算", "D. 选择性能更优的高速器件，以缩短基本逻辑门的延迟时间"], "a": "C"},
+  {"id": 28, "q": "指令系统中，基址寻址方式有利于实现。", "o": ["A. 实现程序重定位", "B. 数组元素访问", "C. 子程序调用返回", "D. 堆栈操作"], "a": "A"},
+  {"id": 29, "q": "若某处理器采用 8 级流水线，理想情况下CPI 为 1，则一个包含 100 条指令的程序最少可 在多少个时钟周期内完成。", "o": ["A. 100", "B. 107", "C. 108", "D. 116"], "a": "B"},
+  {"id": 30, "q": "关于计算机系统采用多级存储体系的目标，以下说法错误的是。", "o": ["A. 降低总存储成本", "B. 保证各层级间完全独立运行", "C. 平衡访问速度与总容量需求", "D. 尽可能提高整体系统性能/价格比"], "a": "B"},
+  {"id": 31, "q": "在性能评价中，SPEC CPU 基准测试主要关注系统中等部件。", "o": ["A. 处理器、存储子系统和编译器", "B. 硬盘", "C. 网络并发处理能力", "D. 输入/输出"], "a": "A"},
+  {"id": 32, "q": "在 Cache 的地址映像中，若主存中的任意一块均可映射到 Cache 内任意一块，这种方法 称为。", "o": ["A. 全相联映射", "B. 直接映射", "C. 组相联映射", "D. 队列映射"], "a": "A"},
+  {"id": 33, "q": "中断向量表的核心作用是。", "o": ["A. 记录中断源优先级", "B. 存放中断服务程序入口地址", "C. 存储中断屏蔽字", "D. 统计中断发生频率"], "a": "B"},
+  {"id": 34, "q": "下列各项中，不属于虚拟存储器的典型特征的是。", "o": ["A. 多次性（程序可分多次装入主存）", "B. 对换性（页面/段可换入换出）", "C. 虚拟性（逻辑地址空间大于物理地址空间）", "D. 物理地址空间等于虚拟地址空间"], "a": "D"},
+  {"id": 35, "q": "下列各项中，不属于影响磁盘存储容量主要因素的是。", "o": ["A. 磁盘柱面数", "B. 磁头数", "C. 扇区大小", "D. CPU 主频"], "a": "D"},
+  {"id": 36, "q": "若显示器的分辨率为 1 024×768 像素，颜色深度为 3 B，刷新率为 72 Hz，则显存的刷 新带宽至少应达到。", "o": ["A. 162Mb/s", "B. 162MB/s", "C. 2.25MB/s", "D. 54MB/s"], "a": "B"},
+  {"id": 37, "q": "若用 64K×1 位的 DRAM 芯片构成 256K×8 位的存储器，所需芯片数为。", "o": ["A. 4", "B. 8", "C. 16", "D. 32"], "a": "D"},
+  {"id": 38, "q": "8 位补码定点整数中，十进制数−1 的机器码表示为。", "o": ["A. 11111111", "B. 10000000", "C. 10000001", "D. 01111111"], "a": "A"},
+  {"id": 39, "q": "二进制数(1111.1)₂ 转换为八进制数等于。", "o": ["A. (17.4)₈", "B. (23.6)₈", "C. (31.2)₈", "D. ("], "a": "A"},
+  {"id": 40, "q": "某 CPU 主频为 1 GHz，执行某程序共需 2×10⁹ 个时钟周期，已知平均 CPI=4，则该程序 的指令条数为百万条。", "o": ["A. 250", "B. 300", "C. 400", "D. 500"], "a": "D"},
+  {"id": 41, "q": "关于移码，下列说法错误的是。", "o": ["A. 移码常用于浮点数阶码表示", "B. 移码与补码仅符号位不同", "C. 移码能表示的数值范围与补码相同", "D. 移码 0 表示真值−1"], "a": "D"},
+  {"id": 42, "q": "某存储器容量为 128K×32 位，则。", "o": ["A. 地址线为 17 根，数据线为 32 根", "B. 地址线为 16 根，数据线为 32 根", "C. 地址线为 17 根，数据线为 16 根", "D. 地址线为 16 根，数据线为 16 根"], "a": "A"},
+  {"id": 43, "q": "下列关于程序计数器 PC 的叙述，正确的是。", "o": ["A. PC 只能顺序递增，不可修改", "B. PC 的位数与 IR 的位数相等", "C. PC 的位数取决于指令字长", "D. PC 的位数取决于程序存储空间大小"], "a": "D"},
+  {"id": 44, "q": "微程序控制器中，机器指令与微指令的关系是。", "o": ["A. 每一条机器指令由一条微指令来执行", "B. 每一条机器指令由一段用微指令编成的微程序来解释执行", "C. 一段机器指令组成的程序可由一条微指令来执行", "D. 一条微指令由若干条机器指令组成"], "a": "B"},
+  {"id": 45, "q": "在PCI-E体系结构中，负责将处理器/内存子系统连接到PCI-E交换结构的部件是。", "o": ["A. 端点（Endpoint）", "B. PCI-E 桥", "C. 根复合体（Root Complex）", "D. 交换器（Switch）"], "a": "C"},
+  {"id": 46, "q": "ALU 完成运算后要输出运算结果，但下列选项不是运算器给出的结果特征信息。", "o": ["A. 是否溢出", "B. 有无进位", "C. 结果是否为零", "D. 时钟信号"], "a": "D"},
+  {"id": 47, "q": "寄存器间接寻址方式中，操作数位于。", "o": ["A. 指令中立即数字段", "B. 通用寄存器内部", "C. 主存单元中", "D. I/O 接口寄存器中"], "a": "D"},
+  {"id": 48, "q": "当分支指令导致程序计数器（PC）发生变化，使得后续预取的指令无效时，流水线中出 现的延迟被称为。", "o": ["A. 结构冒险", "B. 数据冒险", "C. 控制冒险", "D. 内存瓶颈"], "a": "C"},
+  {"id": 49, "q": "计算机系统中，负责在断电后保存用户数据的部件是。", "o": ["A. 寄存器", "B. 主存", "C. 辅存（外存）", "D. Cache"], "a": "C"},
+  {"id": 50, "q": "计算机系统层次结构中，用户编写应用程序最经常使用的层次是。", "o": ["A. 高级语言层", "B. 汇编语言层", "C. 微程序机器层", "D. 操作系统内核层"], "a": "C"},
+  {"id": 51, "q": "在 Cache 的地址映像中，若主存中的任意一块只能映射到 Cache 内的特定一块，这种方 法称为。", "o": ["A. 全相联映射", "B. 直接映射", "C. 组相联映射", "D. 段页式映射"], "a": "A"},
+  {"id": 52, "q": "DMA 传输过程中，CPU 的主要工作状态是。", "o": ["A. 执行原程序（可并行处理其他任务）", "B. 暂停所有操作并等待中断", "C. 直接管理 DMA 控制器的寄存器", "D. 仅负责数据校验"], "a": "B"},
+  {"id": 53, "q": "以下各项中，不是虚拟存储器的特征的是。", "o": ["A. 扩展了可用内存空间", "B. 提高了程序执行效率", "C. 允许非连续分配", "D. 增加了物理内存容量"], "a": "A"},
+  {"id": 54, "q": "下列各项中，不属于 I/O 接口基本功能的是。", "o": ["A. 数据缓冲（协调 CPU 与外设速度差异）", "B. 信号格式转换（如串并转换、电平转换）", "C. 设备驱动控制（接收 CPU 命令并控制外设）", "D. 执行应用程序的核心代码"], "a": "D"},
+  {"id": 55, "q": "位。其余约定相同，则。", "o": ["A. 甲的表示范围更大，精度更高", "B. 乙的表示范围更大，精度更高", "C. 甲的表示范围更小，精度更高", "D. 乙的表示范围更大，精度更低"], "a": "D"},
+  {"id": 56, "q": "若显示器分辨率为 1920×1080 像素，颜色深度为 4B，刷新率为 60Hz，则显存刷新带宽 约为。", "o": ["A. 475Mb/s", "B. 475MB/s", "C. 237.5MB/s", "D. 950MB/s"], "a": "B"},
+  {"id": 57, "q": "某 SRAM 存储芯片有 16 根地址线和 8 根数据线，则其容量为字节。", "o": ["A. 64K", "B. 128K", "C. 256K", "D. 512K"], "a": "A"},
+  {"id": 58, "q": "在 8 位补码系统中，计算(+64) + (+64) 的结果是。", "o": ["A. 溢出", "B. -2", "C. 126", "D. -128"], "a": "A"},
+  {"id": 59, "q": "二进制数(1011001.011)₂ 转换为十进制数等于。", "o": ["A. (89.375)₁₀", "B. (77.25)₁₀", "C. (95.5)₁₀", "D. ("], "a": "A"},
+  {"id": 60, "q": "某计算机主频为 1GHz，共有", "o": ["A. ", "B. C 三类指令，每类指令的 CPI 分别为 1、2、3。一  段测试软件的二进制代码含 5 百万条 A 类指令、1 百万条 B 类指令和 1 百万条 C 类指令。  则该段程序的平均 CPI 约为。  A. 2  B. 2.33", "C. 1.43", "D. "], "a": "C"},
+  {"id": 61, "q": "已知\\[X\\]原 = 10010110（8 位），则\\[X\\]移为。", "o": ["A. 01101010", "B. 00010110", "C. 10010110", "D. 11101010"], "a": "A"},
+  {"id": 62, "q": "某存储器由 8 片 128K×8 位芯片构成，采用字扩展方式，则该存储体总容量为。", "o": ["A. 128K×8 位", "B. 256K×8 位", "C. 1024K×8 位", "D. 1024K×64 位"], "a": "C"},
+  {"id": 63, "q": "在控制器中，部件用于存放下一条指令的地址。", "o": ["A. 累加器", "B. 内存地址寄存器 MAR", "C. 指令寄存器 IR", "D. 程序计数器 PC"], "a": "D"},
+  {"id": 64, "q": "下列关于控制存储器的描述，错误的是。", "o": ["A. 通常采用只读存储器器件实现，掉电后微程序不丢失", "B. 其地址线位数决定可存放的微指令总数", "C. 其数据线位数等于微指令字长", "D. 作用与 cache 类似，能提升取指令的速度"], "a": "D"},
+  {"id": 65, "q": "PCI 总线采用的仲裁方式是。", "o": ["A. 链式查询仲裁", "B. 计数器定时查询仲裁", "C. 独立请求仲裁（中央仲裁）", "D. 分布式仲裁"], "a": "C"},
+  {"id": 66, "q": "浮点数的数值范围主要取决于。", "o": ["A. 尾数的位数", "B. 阶码的位数", "C. 尾数的编码方式", "D. 阶码的编码方式"], "a": "B"},
+  {"id": 67, "q": "运算器中，ALU 输出结果为零时，会置位。", "o": ["A. 进位标志 CF", "B. 溢出标志 OF", "C. 符号标志 SF", "D. 零标志 ZF"], "a": "D"},
+  {"id": 68, "q": "相对寻址中，当前指令地址为 2000H，指令中 8 位带符号偏移量为−10H，则转移目标地 址为。", "o": ["A. 1FF0H", "B. 2010H", "C. 1F00H", "D. 200FH"], "a": "A"},
+  {"id": 69, "q": "以下关于“结构相关”的说法正确的是。", "o": ["A. 它源于指令间的数据依赖关系", "B. 它是由于硬件资源冲突导致的冲突", "C. 只有 RISC 处理器才会遇到", "D. 通过定向技术可以完全消除"], "a": "B"},
+  {"id": 70, "q": "1. 下列各项中，不属于主存的基本参数指标的是。", "o": ["A. 存取时间（Access Time）", "B. 存储周期（Memory Cycle）", "C. 带宽", "D. 块大小（Block Size）"], "a": "D"},
+  {"id": 71, "q": "计算机系统性能评价时，计算 CPI（每条指令周期数）的正确计算公式是。", "o": ["A. CPI =总时钟周期数/指令总数", "B. CPI =指令总数/总时钟周期数", "C. CPI =时钟频率×执行时间/指令总数", "D. CPI = 执行时间/ (指令总数×时钟周期)"], "a": "A"},
+  {"id": 72, "q": "程序的执行过程中，Cache 与主存的地址映像是由。", "o": ["A. 操作系统来管理的", "B. 程序员调度的", "C. 由软件自动完成的", "D. 由硬件自动完成的"], "a": "D"},
+  {"id": 73, "q": "对于高速外设，程序查询方式很少被采用的原因是。", "o": ["A. 硬件结构过于复杂", "B. 需要额外查询控制器支持", "C. CPU 与外设串行工作，效率低下", "D. 软件复杂度高"], "a": "C"},
+  {"id": 74, "q": "虚拟存储器的核心思想是。", "o": ["A. 用高速缓存完全替代主存", "B. 利用外存模拟主存，扩大逻辑地址空间", "C. 将主存与辅存合并为单一物理存储", "D. 仅通过硬件实现地址自动扩展"], "a": "B"},
+  {"id": 75, "q": "I/O 接口中，数据端口的主要作用是。", "o": ["A. 存放外设的当前工作状态（如“忙”“就绪”）", "B. 暂存 CPU 发送给外设的控制命令", "C. 传输 CPU 与外设之间的实际数据", "D. 记录外设的物理地址信息"], "a": "C"},
+  {"id": 76, "q": "某磁盘有 4 个磁头（盘面），1000 个柱面（磁道），每磁道 63 个扇区，扇区容量为 512B，则其存储容量应为。", "o": ["A. 123Mb", "B. 123MB", "C. 246MB", "D. "], "a": "B"},
+  {"id": 77, "q": "若用 128K×4 位的存储芯片构成一个512K×16 位的存储器，则需要的芯片数量为", "o": ["A. 32", "B. 64", "C. 16", "D. 8"], "a": "C"},
+  {"id": 78, "q": "某 8 位机器采用补码表示定点整数，则可表示的最小负整数是。", "o": ["A. -128", "B. -127", "C. -256", "D. -255"], "a": "A"},
+  {"id": 79, "q": "二进制数(111010.101)₂ 转换为八进制数等于。", "o": ["A. (72.5)₈", "B. (64.6)₈", "C. (56.3)₈", "D. ("], "a": "A"},
+  {"id": 80, "q": "某程序中，1/4 的指令 CPI=1，3/4 的指令 CPI=2。则平均 CPI 为。", "o": ["A. 1.5", "B. 1.6", "C. 1.75", "D. "], "a": "C"},
+];
+
+const CP_TF = [
+  {"id": 201, "q": "SDRAM（同步动态 RAM）的工作时钟与 CPU 系统时钟同步，相比异步 DRAM 提升了 数据传输效率。", "a": "√"},
+  {"id": 202, "q": "基址寻址与变址寻址的区别在于：基址寄存器内容通常由操作系统设定且相对稳定，变 址寄存器内容常由程序动态修改。", "a": "√"},
+  {"id": 203, "q": "RISC 架构强调指令周期数基本一致，多数指令在一个时钟周期内完成，有利于深度流 水线实现。", "a": "√"},
+  {"id": 204, "q": "多核处理器通过多个独立核心同时执行不同线程，属于时间并行性技术的应用。", "a": "×"},
+  {"id": 205, "q": "主存与 Cache 之间数据传送的最小单位是字节。", "a": "×"},
+  {"id": 206, "q": "通道是一种特殊的处理器，它能独立执行通道程序，实现主存与外设间大批量数据交换", "a": "√"},
+  {"id": 207, "q": "同步总线通信中，总线时钟频率决定了最大数据传输率，且所有设备必须遵循同一时钟 节奏完成读写操作。", "a": "√"},
+  {"id": 208, "q": "定点数溢出只与运算结果是否超出该数据格式所能表示的范围有关，与主存容量无关。", "a": "√"},
+  {"id": 209, "q": "累加器（ACC）在运算器中仅用于存储加法运算的结果。", "a": "×"},
+  {"id": 210, "q": "在微程序控制器中，控制存储器（CM）存放的是微指令，而非机器指令。", "a": "√"},
+  {"id": 211, "q": "TLB（快表）是一种小容量、高速的存储部件，用于缓存页表项。", "a": "√"},
+  {"id": 212, "q": "Cache 的命中率是指 CPU 访问 Cache 成功次数与总访问次数的比值。", "a": "√"},
+  {"id": 213, "q": "闪速存储器可以在线改写存储内容，可以替代原有的 SRAM 或 DRAM。", "a": "×"},
+  {"id": 214, "q": "端模式仅影响多字节数据（如 int、long）的存储，对单字节数据（如 char）无意义。", "a": "√"},
+  {"id": 215, "q": "I/O 接口的主要功能之一是进行数据格式转换（如串并转换）。 三、", "a": "√"},
+  {"id": 216, "q": "DRAM 的刷新周期是指两次刷新操作之间的最大时间间隔，通常为几毫秒。", "a": "√"},
+  {"id": 217, "q": "可变长度操作码结构允许操作码长度随地址码数量减少而扩展，以缩短指令平均长度。", "a": "√"},
+  {"id": 218, "q": "RISC 指令系统强调指令流水线执行，因此要求所有指令长度尽量相同、格式规整。", "a": "√"},
+  {"id": 219, "q": "流水线技术的核心思想是将一个复杂任务分解为多个子任务（阶段），各阶段并行执行 以提高效率。", "a": "√"},
+  {"id": 220, "q": "全相联映像 Cache 中，每次访问需将主存地址与所有 Cache 行标记（Tag）并行比较， 硬件成本高但命中率最优。", "a": "√"},
+  {"id": 221, "q": "中断服务程序的最后一条指令是中断返回指令。", "a": "√"},
+  {"id": 222, "q": "地址总线的位数决定了 CPU 可直接寻址的内存空间大小。", "a": "√"},
+  {"id": 223, "q": "运算器执行减法时，将减数转换为补码后与被减数直接相加。", "a": "×"},
+  {"id": 224, "q": "CPU 具备中断处理能力，可在执行当前指令的过程中暂停并响应外部紧急事件。", "a": "×"},
+  {"id": 225, "q": "硬布线控制器的速度通常优于微程序控制器，因其控制信号由组合逻辑电路直接生成， 无取机器指令和执行微程序的延迟。", "a": "×"},
+  {"id": 226, "q": "在支持虚拟存储器的系统中，程序编译时确定的物理地址是最终地址，可直接访问内存 单元。", "a": "×"},
+  {"id": 227, "q": "RAM 存储器的“随机访问”是指可按任意顺序访问任意存储单元，且访问时间相同 。", "a": "√"},
+  {"id": 228, "q": "闪存浮栅中的电荷会因隧道效应缓慢泄漏，故需频繁刷新。", "a": "×"},
+  {"id": 229, "q": "ARM 处理器仅支持小端模式，无法切换为大端模式。", "a": "×"},
+  {"id": 230, "q": "程序查询方式中，CPU 通过循环检测 I/O 设备状态位判断是否就绪。 三、", "a": "√"},
+  {"id": 231, "q": "DDR SDRAM（双倍数据速率同步动态 RAM）仅在时钟上升沿传输数据，与 SDRAM 的数据传输方式相同。", "a": "×"},
+  {"id": 232, "q": "直接寻址是在指令字中直接给出操作数本身，而不是直接给出存储器中操作数的地址。", "a": "×"},
+  {"id": 233, "q": "RISC 指令集强调指令格式规整、长度固定，且大多数指令在一个机器周期内完成。", "a": "√"},
+  {"id": 234, "q": "非线性流水线各功能段按顺序连接，无反馈或前馈路径，适用于固定流程的任务处理。", "a": "×"},
+  {"id": 235, "q": "全相联映像 Cache 中，主存块可装入 Cache 任意位置，故地址映像只需比较全部 Cache 行的标记（Tag）字段。", "a": "√"},
+  {"id": 236, "q": "DMA 方式下，外设与主存之间的数据交换不经过 CPU，但 DMA 初始化及结束处理仍 需 CPU 介入。", "a": "√"},
+  {"id": 237, "q": "总线的链式查询方式的优点是优先级控制灵活，且局部电路故障一般不会引起全局失效", "a": "×"},
+  {"id": 238, "q": "补码加法运算中，符号位参与运算，结果的符号位可直接作为最终结果的符号。", "a": "√"},
+  {"id": 239, "q": "CPU 中的所有寄存器均为用户可见寄存器，可直接编程访问。", "a": "×"},
+  {"id": 240, "q": "硬布线控制器的速度通常优于微程序控制器，因其控制信号由组合逻辑电路直接生成， 无取微指令和执行微程序的延迟。", "a": "√"},
+  {"id": 241, "q": "虚拟存储器中，页表项中的“有效位”无效，表示对应页面当前不在主存中。", "a": "√"},
+  {"id": 242, "q": "存储器的存取时间是指从启动读/写操作到完成该操作所需的时间。", "a": "√"},
+  {"id": 243, "q": "固态硬盘（SSD）的核心存储介质通常是 NAND Flash。", "a": "√"},
+  {"id": 244, "q": "浮点数（如 float、double）的字节序同样遵循所在系统的端模式规则。", "a": "√"},
+  {"id": 245, "q": "通道是一种专用 I/O 控制器，可独立执行通道程序控制 I/O 操作。 三、", "a": "√"},
+  {"id": 246, "q": "计算机主存通常采用 DRAM 芯片，因其集成度高、成本低。", "a": "√"},
+  {"id": 247, "q": "指令字长与机器字长一定相等。", "a": "×"},
+  {"id": 248, "q": "RISC 架构强调“加载-存储”结构，即 ALU 操作只能在寄存器之间进行，访存操作由 专用 load/store 指令完成。", "a": "√"},
+  {"id": 249, "q": "空间并行性通过增加硬件资源数量（如多处理器、超标量架构）实现同一时刻执行多个 任务或指令，属于空间维度扩展。", "a": "√"},
+  {"id": 250, "q": "写回（Write-Back）策略下，Cache 命中时对数据的修改仅更新 Cache，不立即写入主存", "a": "√"},
+  {"id": 251, "q": "中断向量地址是中断服务程序入口地址所在内存单元的地址。", "a": "×"},
+  {"id": 252, "q": "USB 总线属于并行总线，支持多设备级联连接。", "a": "×"},
+  {"id": 253, "q": "浮点数阶码采用移码表示的主要目的是便于比较大小和判断溢出。", "a": "√"},
+  {"id": 254, "q": "操作控制器通过生成控制信号协调 CPU 内各部件的工作。", "a": "√"},
+  {"id": 255, "q": "硬布线控制器的逻辑网络的输入信号来源有三个：来自指令操作码译码器的输出；来自 执行部件的反馈；来自时序发生器的时序信号。", "a": "√"},
+  {"id": 256, "q": "虚拟存储器的实现依赖于硬件地址转换机制和操作系统的页面调度功能。", "a": "√"},
+  {"id": 257, "q": "存储系统的层次结构设计主要目的是解决容量、速度和成本之间的矛盾。", "a": "√"},
+  {"id": 258, "q": "闪存属于易失性存储器，断电后数据立即丢失。", "a": "×"},
+  {"id": 259, "q": "如果一个 32 位数 0A0B0C0D 按照大端模式存放在内存中，则最低地址存放最高有效字 节为 0D。", "a": "×"},
+  {"id": 260, "q": "DMA（直接存储器访问）方式中，数据直接在 I/O 设备和主存间传输，无需 CPU 干预。 三、", "a": "√"},
+];
+</script>
+
 <!-- ========== 主逻辑 ========== -->
 <script>
 // ========== 全局状态 ==========
@@ -4713,15 +4860,57 @@ function addTested(ids) {
   if (changed) localStorage.setItem(curCourse + '_tested', JSON.stringify(set));
 }
 
-// ========== 课程切换 ==========
+// ========== 课程与分组 ==========
+var COURSES = {
+  'ds':  {name: '数据结构（本）', icon: '\ud83d\udcda', group: 'core'},
+  'os':  {name: '操作系统',       icon: '\ud83d\udcbb', group: 'core'},
+  'se':  {name: '软件工程',       icon: '\ud83d\udd27', group: 'app'},
+  'net': {name: '计算机网络',     icon: '\ud83c\udf10', group: 'app'},
+  'db':  {name: '数据库应用技术', icon: '\ud83d\udcbe', group: 'app'},
+  'cp':  {name: '计算机组成原理', icon: '\u2699\ufe0f', group: 'app'}
+};
+var GROUPS = {
+  'core': '核心基础',
+  'app':  '技术应用'
+};
+
+function switchGroup(g) {
+  var gt = document.querySelectorAll('.group-tab');
+  for (var i = 0; i < gt.length; i++) {
+    gt[i].classList.toggle('active', (i === 0 && g === 'core') || (i === 1 && g === 'app'));
+  }
+  renderCourseTabs(g);
+  // 自动选中该组的第一个科目
+  var first = null;
+  for (var c in COURSES) {
+    if (COURSES[c].group === g) { first = c; break; }
+  }
+  if (first) switchCourse(first);
+}
+
+function renderCourseTabs(g) {
+  var tabs = document.getElementById('courseTabs');
+  if (!tabs) return;
+  var h = '';
+  for (var c in COURSES) {
+    if (COURSES[c].group !== g) continue;
+    var active = (c === curCourse) ? ' active' : '';
+    h += '<div class="course-tab' + active + '" onclick="switchCourse(\'' + c + '\')">';
+    h += '<span class="icon">' + COURSES[c].icon + '</span>' + COURSES[c].name;
+    h += '</div>';
+  }
+  tabs.innerHTML = h;
+}
+
 function switchCourse(c) {
   curCourse = c;
-  var tabs = document.querySelectorAll('.course-tab');
-  tabs[0].classList.toggle('active', c === 'ds');
-  tabs[1].classList.toggle('active', c === 'os');
-  tabs[2].classList.toggle('active', c === 'se');
-  tabs[3].classList.toggle('active', c === 'net');
-  tabs[4].classList.toggle('active', c === 'db');
+  var g = COURSES[c].group;
+  // 同步分组标签高亮
+  var gt = document.querySelectorAll('.group-tab');
+  for (var i = 0; i < gt.length; i++) {
+    gt[i].classList.toggle('active', (i === 0 && g === 'core') || (i === 1 && g === 'app'));
+  }
+  renderCourseTabs(g);
   switchTab(0);
 }
 
@@ -4763,6 +4952,7 @@ function renderRef(C) {
   else if (curCourse === 'se') renderSE_Ref(C);
   else if (curCourse === 'net') renderNET_Ref(C);
   else if (curCourse === 'db') renderDB_Ref(C);
+  else if (curCourse === 'cp') renderCP_Ref(C);
   else renderOS_Ref(C);
 }
 
@@ -4883,6 +5073,50 @@ function renderOS_RefType(t, btn) {
         h += '<div class="mi correct">' + ansLetter + '-' + letterLabel + '. ' + eh(m.right[ri]) + '</div>';
       }
       h += '</div></div></div>';
+    }
+  }
+  document.getElementById('refBody').innerHTML = h;
+}
+
+// ========== 计算机组成原理：答案参考 ==========
+function renderCP_Ref(C) {
+  var h = '<div style="text-align:center;color:#00695c;margin-bottom:8px;font-size:17px;font-weight:600">\u2699\ufe0f 计算机组成原理 —— 答案参考</div>';
+  h += '<div style="text-align:center;color:#999;margin-bottom:16px;font-size:13px">选择题 ' + CP_SC.length + ' 题 &middot; 判断题 ' + CP_TF.length + ' 题</div>';
+  h += '<div id="refFlt" class="btn-row" style="margin-bottom:16px">';
+  h += '<button class="btn btn-pri" onclick="renderCP_RefType(&apos;sc&apos;,this)">选择题</button>';
+  h += '<button class="btn btn-sec" onclick="renderCP_RefType(&apos;tf&apos;,this)">判断题</button>';
+  h += '</div><div id="refBody"></div>';
+  C.innerHTML = h;
+  renderCP_RefType('sc');
+}
+
+function renderCP_RefType(t, btn) {
+  var btns = document.querySelectorAll('#refFlt .btn');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = 'btn btn-sec'; }
+  if (btn) btn.className = 'btn btn-pri';
+  var h = '';
+  if (t === 'sc') {
+    h += '<div style="font-weight:600;color:#00695c;margin-bottom:12px">选择题（共 ' + CP_SC.length + ' 题）</div>';
+    for (var si = 0; si < CP_SC.length; si++) {
+      var q = CP_SC[si];
+      h += '<div class="q-card"><span class="q-num">' + q.id + '</span><span class="q-text">' + eh(q.q) + '</span>';
+      h += '<div class="q-opts">';
+      for (var oi = 0; oi < q.o.length; oi++) {
+        var opt = q.o[oi];
+        var firstChar = opt.charAt(0);
+        var isCorrect = (firstChar === q.a);
+        var cls = isCorrect ? ' correct' : '';
+        h += '<div class="q-opt' + cls + '">' + eh(opt) + '</div>';
+      }
+      h += '</div></div>';
+    }
+  } else {
+    h += '<div style="font-weight:600;color:#00695c;margin-bottom:12px">判断题（共 ' + CP_TF.length + ' 题）</div>';
+    for (var ti = 0; ti < CP_TF.length; ti++) {
+      var q = CP_TF[ti];
+      var ansText = (q.a === '\u221a') ? '&#10004; 正确' : '&#10008; 错误';
+      h += '<div class="q-card"><span class="q-num">' + q.id + '</span><span class="q-text">' + eh(q.q) + '</span>';
+      h += '<div style="margin-top:8px;padding:4px 12px;background:#fff5f5;border-left:3px solid #f44336;border-radius:0 8px 8px 0;color:#c62828;font-weight:600;font-size:13px">&#9989; ' + ansText + '</div></div>';
     }
   }
   document.getElementById('refBody').innerHTML = h;
@@ -5164,6 +5398,30 @@ function renderStart(C) {
     h += '</div>';
     h += '<p style="text-align:center;color:#666;margin:16px 0;font-size:14px">每轮随机抽取 15 题（单选+判断），其中最多 5 道错题（随机选取），答对的错题自动移除</p>';
     h += '<div class="btn-row"><button class="btn btn-pri" onclick="startDB()" style="padding:14px 48px;font-size:16px;background:linear-gradient(135deg,#66bb6a,#2e7d32)">&#9999; 开始考试</button></div>';
+    C.innerHTML = h;
+  } else if (curCourse === 'cp') {
+    var totalCP = CP_SC.length + CP_TF.length;
+    var allCPIds = [];
+    for (var csi = 0; csi < CP_SC.length; csi++) { allCPIds.push(String(CP_SC[csi].id)); }
+    for (var cti = 0; cti < CP_TF.length; cti++) { allCPIds.push(String(CP_TF[cti].id)); }
+    var testedCP = getTested();
+    var coveredCP = 0;
+    for (var cci = 0; cci < allCPIds.length; cci++) {
+      if (testedCP.indexOf(allCPIds[cci]) !== -1) coveredCP++;
+    }
+    var uncoveredCP = totalCP - coveredCP;
+    var wb = getWB();
+    var wKeysCP = Object.keys(wb);
+    var h = '<div class="sg">';
+    h += '<div class="sc"><div class="sn">' + CP_SC.length + '</div><div class="sl">选择题</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#2e7d32">' + CP_TF.length + '</div><div class="sl">判断题</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#7b1fa2">' + coveredCP + '</div><div class="sl">已覆盖题目</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#f57c00">' + uncoveredCP + '</div><div class="sl">未抽取题目</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#e65100">' + wKeysCP.length + '</div><div class="sl">错题数</div></div>';
+    h += '<div class="sc"><div class="sn" style="color:#1976d2">' + examRound + '</div><div class="sl">已考轮次</div></div>';
+    h += '</div>';
+    h += '<p style="text-align:center;color:#666;margin:16px 0;font-size:14px">每轮随机抽取 15 题（选择+判断），其中最多 5 道错题（随机选取），答对的错题自动移除</p>';
+    h += '<div class="btn-row"><button class="btn btn-pri" onclick="startCP()" style="padding:14px 48px;font-size:16px;background:linear-gradient(135deg,#26a69a,#00695c)">&#9999; 开始考试</button></div>';
     C.innerHTML = h;
   } else {
     var totalOS = OS_SC.length + OS_TF.length;
@@ -5601,6 +5859,221 @@ function submitOS() {
   h += '<div style="color:#555;font-size:15px">答对 ' + cor + ' 题 / 共 ' + examQs.length + ' 题</div>';
   if (cor === examQs.length) h += '<div style="color:#2e7d32;margin-top:10px;font-size:15px">&#127881; 满分！太棒了！</div>';
   h += '<div class="btn-row"><button class="btn btn-pri" style="background:linear-gradient(135deg,#43a047,#2e7d32);margin-right:10px" onclick="startOS()">&#8635; 再来一轮</button>';
+  h += '<button class="btn btn-sec" onclick="switchTab(2)">&#128214;&#9961; 查看错题本</button></div></div>';
+  C.innerHTML = h;
+}
+
+// --- 计算机组成原理考试（选择+判断）---
+function getCPQuestion(id, type) {
+  if (type === 'sc') {
+    for (var i = 0; i < CP_SC.length; i++) { if (CP_SC[i].id === id) return CP_SC[i]; }
+  } else {
+    for (var j = 0; j < CP_TF.length; j++) { if (CP_TF[j].id === id) return CP_TF[j]; }
+  }
+  return null;
+}
+
+function startCP() {
+  var all = [];
+  for (var sci = 0; sci < CP_SC.length; sci++) { all.push({id: CP_SC[sci].id, type: 'sc'}); }
+  for (var tfi = 0; tfi < CP_TF.length; tfi++) { all.push({id: CP_TF[tfi].id, type: 'tf'}); }
+  var wb = getWB();
+  var wk = Object.keys(wb);
+  var wqList = [];
+  for (var wki = 0; wki < wk.length; wki++) {
+    var wid = wk[wki];
+    for (var ai = 0; ai < all.length; ai++) {
+      if (String(all[ai].id) === wid) { wqList.push(all[ai]); break; }
+    }
+  }
+  for (var wsi = wqList.length - 1; wsi > 0; wsi--) {
+    var wsj = Math.floor(Math.random() * (wsi + 1));
+    var wtmp = wqList[wsi]; wqList[wsi] = wqList[wsj]; wqList[wsj] = wtmp;
+  }
+  var maxWQ = Math.min(5, wqList.length);
+  var pool = [];
+  var used = {};
+  for (var wi2 = 0; wi2 < maxWQ; wi2++) { pool.push(wqList[wi2]); used[String(wqList[wi2].id)] = 1; }
+  var rest = [];
+  for (var ar = 0; ar < all.length; ar++) {
+    if (!used[String(all[ar].id)]) rest.push(all[ar]);
+  }
+  for (var sr = rest.length - 1; sr > 0; sr--) {
+    var sj = Math.floor(Math.random() * (sr + 1));
+    var tmp = rest[sr]; rest[sr] = rest[sj]; rest[sj] = tmp;
+  }
+  while (pool.length < 15 && rest.length > 0) { pool.push(rest.shift()); }
+  for (var sp = pool.length - 1; sp > 0; sp--) {
+    var spj = Math.floor(Math.random() * (sp + 1));
+    var tp = pool[sp]; pool[sp] = pool[spj]; pool[spj] = tp;
+  }
+  examQs = pool.slice(0, 15);
+  examIdx = 0;
+  examAns = {};
+  examDone = false;
+  examMode = 'normal';
+  qAnswered = {}; qCorrect = {}; correctCount = 0;
+  examRound++;
+  localStorage.setItem(curCourse + '_round', examRound);
+  renderCP_Q();
+}
+
+function renderCP_Q() {
+  var C = document.getElementById('content');
+  if (examIdx >= examQs.length) { submitCP(); return; }
+  var eq = examQs[examIdx];
+  var q = getCPQuestion(eq.id, eq.type);
+  if (!q) { examIdx++; renderCP_Q(); return; }
+  var total = examQs.length;
+  var answered = Object.keys(qAnswered).length;
+  var isAnswered = !!qAnswered[q.id];
+  var h = '<div class="exam-hd"><span>第 ' + examRound + ' 轮 &middot; 第 ' + (examIdx+1) + ' 题 / 共 ' + total + ' 题 &middot; 已答对 ' + correctCount + ' 题</span>';
+  h += '<div class="exam-pg"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>已作答 ' + answered + '/' + total + '</span></div>';
+  h += '<div class="exam-pg-bar"><div class="exam-pg-fill" style="width:' + Math.round(answered/total*100) + '%"></div></div></div>';
+  h += '<button class="btn btn-sec" onclick="switchTab(1)">退出考试</button></div>';
+  var typeLabel = (eq.type === 'sc') ? '选择题' : '判断题';
+  h += '<div class="exam-q"><div class="exam-q-title">[' + typeLabel + '] ' + eh(q.q) + '</div>';
+  if (eq.type === 'sc') {
+    h += '<div class="exam-opts">';
+    for (var oi = 0; oi < q.o.length; oi++) {
+      var opt = q.o[oi];
+      var L = opt.charAt(0);
+      var sel = (examAns[q.id] === L);
+      var cls = 'exam-opt';
+      if (isAnswered) {
+        if (L === q.a) cls += ' correct';
+        else if (sel && L !== q.a) cls += ' wrong';
+      } else if (sel) {
+        cls += ' selected';
+      }
+      var clickAttr = isAnswered ? ' style="cursor:default"' : (' data-qid="' + q.id + '" data-val="' + L + '" onclick="cpSelSC(this)"');
+      h += '<div class="' + cls + '"' + clickAttr + '><span class="ol">' + L + '</span><span>' + eh(opt.substring(2)) + '</span></div>';
+    }
+    h += '</div>';
+  } else {
+    h += '<div class="tf-btns">';
+    var vals = ['&#10004;', '&#10008;'];
+    for (var vi = 0; vi < 2; vi++) {
+      var v = (vi === 0) ? '√' : '×';
+      var sel = (examAns[q.id] === v);
+      var clsBase = 'tf-btn';
+      var clsExtra = '';
+      if (isAnswered) {
+        if (v === q.a) clsExtra = ' correct';
+        else if (sel) clsExtra = ' wrong';
+      } else if (sel) {
+        clsExtra = ' selected';
+      }
+      var clickAttr2 = isAnswered ? ' disabled' : (' data-qid="' + q.id + '" data-val="' + v + '" onclick="cpSelTF(this)"');
+      h += '<button class="' + clsBase + clsExtra + '"' + clickAttr2 + '>' + vals[vi] + '</button>';
+    }
+    h += '</div>';
+  }
+  if (isAnswered) {
+    var isCorrect = qCorrect[q.id];
+    var bg = isCorrect ? '#e8f5e9' : '#ffebee';
+    var fg = isCorrect ? '#2e7d32' : '#c62828';
+    var msg = isCorrect ? '&#9989; 回答正确！' : '&#10060; 回答错误！';
+    h += '<div style="margin-top:16px;padding:12px 16px;border-radius:8px;background:' + bg + ';color:' + fg + ';font-weight:600;font-size:14px">' + msg;
+    if (!isCorrect) {
+      var rightAns = '';
+      if (eq.type === 'sc') { rightAns = q.a + '. ' + findCPOptText(q, q.a); }
+      else { rightAns = (q.a === '√') ? '正确' : '错误'; }
+      h += ' 正确答案：' + rightAns;
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<div class="btn-row">';
+  if (examIdx > 0) h += '<button class="btn btn-sec" onclick="cpPrev()">&#8592; 上一题</button>';
+  if (examIdx === total - 1) {
+    if (isAnswered) h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#26a69a,#00695c)" onclick="submitCP()">&#9989; 查看成绩</button>';
+    else h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#26a69a,#00695c)" disabled>请先作答</button>';
+  } else {
+    h += '<button class="btn btn-pri" style="background:linear-gradient(135deg,#26a69a,#00695c)" onclick="cpNext()">下一题 &#8594;</button>';
+  }
+  h += '</div>';
+  C.innerHTML = h;
+}
+
+function findCPOptText(q, letter) {
+  for (var i = 0; i < q.o.length; i++) {
+    if (q.o[i].charAt(0) === letter) return q.o[i].substring(2);
+  }
+  return '';
+}
+
+function cpSelSC(el) {
+  var id = el.getAttribute('data-qid');
+  if (qAnswered[id]) return;
+  var L = el.getAttribute('data-val');
+  examAns[id] = L;
+  qAnswered[id] = true;
+  var eq = examQs[examIdx];
+  var q = getCPQuestion(eq.id, eq.type);
+  var isCorrect = (L === q.a);
+  qCorrect[id] = isCorrect;
+  if (isCorrect) {
+    correctCount++;
+    var wb = getWB();
+    if (wb[id]) { delete wb[id]; saveWB(wb); }
+  } else {
+    var wb = getWB();
+    if (!wb[id]) wb[id] = {count:0, type: 'sc'};
+    wb[id].count++;
+    saveWB(wb);
+  }
+  renderCP_Q();
+}
+function cpSelTF(el) {
+  var id = el.getAttribute('data-qid');
+  if (qAnswered[id]) return;
+  var v = el.getAttribute('data-val');
+  examAns[id] = v;
+  qAnswered[id] = true;
+  var eq = examQs[examIdx];
+  var q = getCPQuestion(eq.id, eq.type);
+  var isCorrect = (v === q.a);
+  qCorrect[id] = isCorrect;
+  if (isCorrect) {
+    correctCount++;
+    var wb = getWB();
+    if (wb[id]) { delete wb[id]; saveWB(wb); }
+  } else {
+    var wb = getWB();
+    if (!wb[id]) wb[id] = {count:0, type: 'tf'};
+    wb[id].count++;
+    saveWB(wb);
+  }
+  renderCP_Q();
+}
+function cpNext() { if (examIdx < examQs.length - 1) { examIdx++; renderCP_Q(); } }
+function cpPrev() { if (examIdx > 0) { examIdx--; renderCP_Q(); } }
+
+function submitCP() {
+  examDone = true;
+  var wb = getWB();
+  for (var qi = 0; qi < examQs.length; qi++) {
+    var eq = examQs[qi];
+    var sid = String(eq.id);
+    if (!qAnswered[sid]) {
+      if (!wb[sid]) wb[sid] = {count:0, type: eq.type};
+      wb[sid].count++;
+    }
+  }
+  saveWB(wb);
+  var ids = [];
+  for (var qi2 = 0; qi2 < examQs.length; qi2++) { ids.push(examQs[qi2].id); }
+  addTested(ids);
+  var cor = correctCount;
+  var score = Math.round(cor / examQs.length * 100);
+  var C = document.getElementById('content');
+  var h = '<div class="res-card"><div style="font-size:18px;color:#555">第 ' + examRound + ' 轮成绩</div>';
+  var scoreColor = (score >= 80) ? '#2e7d32' : '#e65100';
+  h += '<div class="res-score" style="color:' + scoreColor + '">' + score + '分</div>';
+  h += '<div style="color:#555;font-size:15px">答对 ' + cor + ' 题 / 共 ' + examQs.length + ' 题</div>';
+  if (cor === examQs.length) h += '<div style="color:#2e7d32;margin-top:10px;font-size:15px">&#127881; 满分！太棒了！</div>';
+  h += '<div class="btn-row"><button class="btn btn-pri" style="background:linear-gradient(135deg,#26a69a,#00695c);margin-right:10px" onclick="startCP()">&#8635; 再来一轮</button>';
   h += '<button class="btn btn-sec" onclick="switchTab(2)">&#128214;&#9961; 查看错题本</button></div></div>';
   C.innerHTML = h;
 }
@@ -6625,7 +7098,7 @@ function submitOS_MT() {
 function renderWB(C) {
   var wb = getWB();
   var keys = Object.keys(wb);
-  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : (curCourse === 'db' ? '数据库应用技术' : '操作系统')));
+  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : (curCourse === 'db' ? '数据库应用技术' : (curCourse === 'cp' ? '计算机组成原理' : '操作系统'))));
   var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">';
   h += '<h3 style="color:#e65100;font-size:17px">&#128214;&#9961; ' + courseName + ' —— 错题本</h3>';
   h += '<button class="btn" style="background:#ef5350;color:#fff" onclick="clearWB()">&#128465;&#65039; 清空错题本</button>';
@@ -6675,6 +7148,13 @@ function renderWB(C) {
       }
       if (!dbq) { for (var dbi2 = 0; dbi2 < DB_TF.length; dbi2++) { if (String(DB_TF[dbi2].id) === id) { dbq = {q: DB_TF[dbi2].q, t: 'tf'}; break; } } }
       if (dbq) shortText = id + ' [' + (dbq.t === 'sc' ? '单选' : '判断') + '] ' + dbq.q.substring(0, 70) + '...';
+    } else if (curCourse === 'cp') {
+      var cpq = null;
+      for (var cpi = 0; cpi < CP_SC.length; cpi++) {
+        if (String(CP_SC[cpi].id) === id) { cpq = {q: CP_SC[cpi].q, t: 'sc'}; break; }
+      }
+      if (!cpq) { for (var cpi2 = 0; cpi2 < CP_TF.length; cpi2++) { if (String(CP_TF[cpi2].id) === id) { cpq = {q: CP_TF[cpi2].q, t: 'tf'}; break; } } }
+      if (cpq) shortText = id + ' [' + (cpq.t === 'sc' ? '选择' : '判断') + '] ' + cpq.q.substring(0, 70) + '...';
     } else {
       var oq = null;
       if (id.indexOf('mt_') === 0) {
@@ -6705,7 +7185,7 @@ function clearWB() { if (confirm('确定清空错题本？')) { localStorage.rem
 function renderAna(C) {
   var wb = getWB();
   var keys = Object.keys(wb);
-  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : (curCourse === 'db' ? '数据库应用技术' : '操作系统')));
+  var courseName = (curCourse === 'ds') ? '数据结构（本）' : (curCourse === 'se' ? '软件工程' : (curCourse === 'net' ? '计算机网络' : (curCourse === 'db' ? '数据库应用技术' : (curCourse === 'cp' ? '计算机组成原理' : '操作系统'))));
   var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">';
   h += '<h3 style="color:#1565c0;font-size:17px">&#128161; ' + courseName + ' —— 错题解析</h3>';
   h += '<span style="font-size:13px;color:#999">共 ' + keys.length + ' 道错题</span>';
@@ -6823,6 +7303,38 @@ function renderAna(C) {
             var dtfAns = (dtf.a === '√') ? '√ 正确' : '× 错误';
             h += '<div style="font-weight:600;margin-bottom:10px;font-size:14px;color:#333"><span style="background:#fff8e1;color:#f57f17;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px">判断题</span>' + eh(dtf.q) + '</div>';
             h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + dtfAns + '</div>';
+            break;
+          }
+        }
+      }
+    } else if (curCourse === 'cp') {
+      var cpsc = null;
+      for (var cpi = 0; cpi < CP_SC.length; cpi++) {
+        if (String(CP_SC[cpi].id) === id) { cpsc = CP_SC[cpi]; break; }
+      }
+      if (cpsc) {
+        h += '<div style="font-weight:600;margin-bottom:10px;font-size:14px;color:#333"><span style="background:#e0f2f1;color:#00695c;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px">选择题</span>' + eh(cpsc.q) + '</div>';
+        h += '<div class="q-opts" style="margin-top:8px">';
+        for (var coi = 0; coi < cpsc.o.length; coi++) {
+          var copt = cpsc.o[coi];
+          var cfc = copt.charAt(0);
+          var cIsCorrect = (cfc === cpsc.a);
+          var ccls = cIsCorrect ? ' correct' : '';
+          h += '<div class="q-opt' + ccls + '">' + eh(copt) + '</div>';
+        }
+        h += '</div>';
+        var cpRightText = '';
+        for (var cri = 0; cri < cpsc.o.length; cri++) {
+          if (cpsc.o[cri].charAt(0) === cpsc.a) { cpRightText = cpsc.o[cri]; break; }
+        }
+        h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + eh(cpRightText) + '</div>';
+      } else {
+        for (var cti = 0; cti < CP_TF.length; cti++) {
+          if (String(CP_TF[cti].id) === id) {
+            var ctf = CP_TF[cti];
+            var ctfAns = (ctf.a === '√') ? '√ 正确' : '× 错误';
+            h += '<div style="font-weight:600;margin-bottom:10px;font-size:14px;color:#333"><span style="background:#fff8e1;color:#f57f17;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px">判断题</span>' + eh(ctf.q) + '</div>';
+            h += '<div style="padding:8px 14px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:14px;margin-top:8px">&#9989; 正确答案：' + ctfAns + '</div>';
             break;
           }
         }
@@ -6984,7 +7496,7 @@ function initRepoSync(token) {
 }
 
 // Real keys used by the exam system: ds_wk, os_wk, ds_tested, os_tested, ds_round, os_round
-var SYNC_KEYS = ['ds_wk', 'os_wk', 'se_wk', 'net_wk', 'db_wk', 'ds_tested', 'os_tested', 'se_tested', 'net_tested', 'db_tested', 'ds_round', 'os_round', 'se_round', 'net_round', 'db_round'];
+var SYNC_KEYS = ['ds_wk', 'os_wk', 'se_wk', 'net_wk', 'db_wk', 'cp_wk', 'ds_tested', 'os_tested', 'se_tested', 'net_tested', 'db_tested', 'cp_tested', 'ds_round', 'os_round', 'se_round', 'net_round', 'db_round', 'cp_round'];
 
 function gatherLocalData() {
   var exp = {};
@@ -7245,6 +7757,7 @@ function apiCall(token, method, path, body, onSuccess, onError) {
 
 // ========== 初始化 ==========
 document.addEventListener('DOMContentLoaded', function() {
+  renderCourseTabs('core');
   switchTab(0);
   // Auto-connect: inject token if not already set
   var token = localStorage.getItem(GIST_TOKEN_KEY);
